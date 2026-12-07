@@ -127,7 +127,7 @@
 
 		.page-shell {
 			overflow: hidden;
-			background: linear-gradient(rgba(22, 15, 12, .93), rgba(22, 15, 12, .96)), url("assets/wood-texture.png") center / 500px auto, radial-gradient(circle at 85% 5%, rgba(200, 92, 59, .18), transparent 23rem), var(--ink);
+			background: linear-gradient(rgba(22, 15, 12, .93), rgba(22, 15, 12, .96)), url("assets/wood-texture.webp") center / 500px auto, radial-gradient(circle at 85% 5%, rgba(200, 92, 59, .18), transparent 23rem), var(--ink);
 		}
 
 		.container {
@@ -632,16 +632,20 @@
 		}
 
 		.glyph-map {
-			display: grid;
-			grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-			align-content: start;
+			position: relative;
 			max-height: 560px;
 			overflow: auto;
+			scrollbar-gutter: stable;
+		}
+
+		.glyph-viewport {
+			position: relative;
+			width: 100%;
 		}
 
 		.glyph {
+			position: absolute;
 			display: grid;
-			aspect-ratio: 1;
 			place-items: center;
 			border-right: var(--border);
 			border-bottom: var(--border);
@@ -1022,56 +1026,120 @@
 			return `U+${hex(codePoint)}`;
 		};
 
-		const blocks = fontData.groups.map((group) => ({
-			name: group.name,
-			ranges: group.ranges.map((range) => {
+		const glyphCodePoints = [];
+		for (const group of fontData.groups) {
+			for (const range of group.ranges) {
 				const [first, last = first] = range.split("-").map((value) => parseInt(value, 16));
-				return [first, last];
-			}),
-		}));
+				for (let codePoint = first; codePoint <= last; codePoint += 1) glyphCodePoints.push(codePoint);
+			}
+		}
 
-		let selectedCell = null;
-		let tabStop = null;
+		const glyphViewport = document.createElement("div");
+		glyphViewport.className = "glyph-viewport";
+		characterMap.append(glyphViewport);
 
-		const setTabStop = (cell) => {
-			if (tabStop) tabStop.tabIndex = -1;
-			tabStop = cell;
-			cell.tabIndex = 0;
+		const MIN_GLYPH_CELL = 46;
+		const GLYPH_BUFFER_ROWS = 3;
+		let glyphColumns = 1;
+		let glyphCellSize = MIN_GLYPH_CELL;
+		let glyphRows = 1;
+		let glyphWindowStart = -1;
+		let glyphWindowEnd = -1;
+		let selectedIndex = Math.max(0, glyphCodePoints.indexOf(0x7EF4));
+		let tabStopIndex = selectedIndex;
+
+		const glyphCell = (index) => {
+			const codePoint = glyphCodePoints[index];
+			const cell = document.createElement("span");
+			cell.className = "glyph";
+			cell.dataset.index = index;
+			cell.dataset.char = String.fromCodePoint(codePoint);
+			cell.textContent = cell.dataset.char;
+			cell.title = `U+${hex(codePoint)}`;
+			cell.style.width = `${glyphCellSize}px`;
+			cell.style.height = `${glyphCellSize}px`;
+			cell.style.left = `${(index % glyphColumns) * glyphCellSize}px`;
+			cell.style.top = `${Math.floor(index / glyphColumns) * glyphCellSize}px`;
+			cell.tabIndex = index === tabStopIndex ? 0 : -1;
+			if (index === selectedIndex) cell.classList.add("is-selected");
+			return cell;
 		};
 
-		const selectGlyph = (cell) => {
-			if (selectedCell) selectedCell.classList.remove("is-selected");
-			selectedCell = cell;
-			cell.classList.add("is-selected");
-			setTabStop(cell);
+		const renderGlyphWindow = () => {
+			const firstRow = Math.max(0, Math.floor(characterMap.scrollTop / glyphCellSize) - GLYPH_BUFFER_ROWS);
+			const lastRow = Math.min(glyphRows, Math.ceil((characterMap.scrollTop + characterMap.clientHeight) / glyphCellSize) + GLYPH_BUFFER_ROWS);
+			const start = firstRow * glyphColumns;
+			const end = Math.min(glyphCodePoints.length, lastRow * glyphColumns);
+			if (start === glyphWindowStart && end === glyphWindowEnd) return;
 
-			const character = cell.dataset.char || cell.textContent;
-			const codePoint = character.codePointAt(0);
-			glyphFocus.textContent = character;
+			const focusedCell = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".glyph") : null;
+			const focusedIndex = focusedCell ? Number(focusedCell.dataset.index) : null;
+
+			glyphWindowStart = start;
+			glyphWindowEnd = end;
+			const fragment = document.createDocumentFragment();
+			for (let index = start; index < end; index += 1) fragment.append(glyphCell(index));
+			glyphViewport.replaceChildren(fragment);
+
+			if (focusedIndex !== null) {
+				const nextCell = glyphViewport.querySelector(`.glyph[data-index="${focusedIndex}"]`);
+				if (nextCell) nextCell.focus({ preventScroll: true });
+			}
+		};
+
+		const measureGlyphMap = () => {
+			const width = characterMap.clientWidth || 1;
+			glyphColumns = Math.max(1, Math.floor(width / MIN_GLYPH_CELL));
+			glyphCellSize = width / glyphColumns;
+			glyphRows = Math.ceil(glyphCodePoints.length / glyphColumns);
+			glyphViewport.style.height = `${glyphRows * glyphCellSize}px`;
+			glyphWindowStart = -1;
+			glyphWindowEnd = -1;
+		};
+
+		const showGlyph = (index) => {
+			const codePoint = glyphCodePoints[index];
+			glyphFocus.textContent = String.fromCodePoint(codePoint);
 			glyphNameOutput.textContent = glyphName(codePoint);
 			glyphCodepoint.textContent = `U+${hex(codePoint)}`;
 			glyphHtml.textContent = `&#x${hex(codePoint)};`;
 			glyphCss.textContent = `\\${hex(codePoint)}`;
 		};
 
-		const fragment = document.createDocumentFragment();
-		let initialCell = null;
-		blocks.forEach((block) => {
-			block.ranges.forEach(([first, last]) => {
-				for (let codePoint = first; codePoint <= last; codePoint += 1) {
-					const character = String.fromCodePoint(codePoint);
-					const cell = document.createElement("span");
-					cell.className = "glyph";
-					cell.dataset.char = character;
-					cell.textContent = character;
-					cell.title = `U+${hex(codePoint)}`;
-					if (codePoint === 0x7EF4) initialCell = cell;
-					fragment.append(cell);
-				}
-			});
+		const revealGlyph = (index) => {
+			const top = Math.floor(index / glyphColumns) * glyphCellSize;
+			if (top < characterMap.scrollTop || top + glyphCellSize > characterMap.scrollTop + characterMap.clientHeight) {
+				characterMap.scrollTop = Math.max(0, top - glyphCellSize * 2);
+			}
+		};
+
+		const selectGlyph = (index) => {
+			const previous = glyphViewport.querySelector(".glyph.is-selected");
+			if (previous) previous.classList.remove("is-selected");
+			const previousTab = glyphViewport.querySelector('.glyph[tabindex="0"]');
+			if (previousTab) previousTab.tabIndex = -1;
+
+			selectedIndex = index;
+			tabStopIndex = index;
+			revealGlyph(index);
+			renderGlyphWindow();
+
+			const cell = glyphViewport.querySelector(`.glyph[data-index="${index}"]`);
+			if (cell) {
+				cell.classList.add("is-selected");
+				cell.tabIndex = 0;
+			}
+			showGlyph(index);
+		};
+
+		measureGlyphMap();
+		selectGlyph(selectedIndex);
+
+		let glyphFrame = 0;
+		characterMap.addEventListener("scroll", () => {
+			cancelAnimationFrame(glyphFrame);
+			glyphFrame = requestAnimationFrame(renderGlyphWindow);
 		});
-		characterMap.append(fragment);
-		selectGlyph(initialCell || characterMap.firstElementChild);
 
 		const symbolPill = document.querySelector(".symbol-pill");
 		const symbolPillIcon = document.querySelector("#symbolPillIcon");
@@ -1192,7 +1260,11 @@
 		let fillFrame = 0;
 		window.addEventListener("resize", () => {
 			cancelAnimationFrame(fillFrame);
-			fillFrame = requestAnimationFrame(fillSymbolGrid);
+			fillFrame = requestAnimationFrame(() => {
+				fillSymbolGrid();
+				measureGlyphMap();
+				renderGlyphWindow();
+			});
 		});
 
 		let activeSymbol = null;
@@ -1219,29 +1291,30 @@
 			if (cell) activateSymbol(cell);
 		});
 
-		const columnCount = () => getComputedStyle(characterMap).gridTemplateColumns.trim().split(/\s+/).length;
-
 		characterMap.addEventListener("click", (event) => {
 			const cell = event.target.closest(".glyph");
-			if (cell) selectGlyph(cell);
+			if (cell) selectGlyph(Number(cell.dataset.index));
 		});
 
 		characterMap.addEventListener("keydown", (event) => {
 			const cell = event.target.closest(".glyph");
 			if (!cell) return;
+			const index = Number(cell.dataset.index);
 			if (event.key === "Enter" || event.key === " ") {
 				event.preventDefault();
-				selectGlyph(cell);
+				selectGlyph(index);
 				return;
 			}
-			const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columnCount(), ArrowUp: -columnCount() }[event.key];
+			const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: glyphColumns, ArrowUp: -glyphColumns }[event.key];
 			if (!step) return;
 			event.preventDefault();
-			const cells = characterMap.children;
-			const index = Array.prototype.indexOf.call(cells, cell);
-			const next = cells[Math.max(0, Math.min(cells.length - 1, index + step))];
-			setTabStop(next);
-			next.focus();
+			const next = Math.max(0, Math.min(glyphCodePoints.length - 1, index + step));
+			cell.tabIndex = -1;
+			tabStopIndex = next;
+			revealGlyph(next);
+			renderGlyphWindow();
+			const nextCell = glyphViewport.querySelector(`.glyph[data-index="${next}"]`);
+			if (nextCell) nextCell.focus();
 		});
 
 		const copy = {
