@@ -14,6 +14,7 @@
 	<title>DOORS Regular | DOORS Wiki</title>
 	<link rel="icon" href="https://static.wikitide.net/doorswiki/f/f7/Interact_icon.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
 	<link rel="icon" href="assets/interact-icon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+	<link rel="preload" href="fonts/ZhongWeiYuanFangCJK-Regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Work+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -117,7 +118,31 @@
 			text-decoration: none;
 		}
 
-		button, input {
+		:is(a, button, input, select):focus-visible {
+			outline: 2px solid var(--terra-light);
+			outline-offset: 2px;
+		}
+
+		.skip-link {
+			position: absolute;
+			left: 1rem;
+			top: 1rem;
+			z-index: 100;
+			padding: 0.65rem 1rem;
+			border-radius: var(--radius);
+			background: var(--color-base);
+			color: var(--ink);
+			font-size: .85rem;
+			font-weight: 700;
+			transform: translateY(-200%);
+			transition: transform .15s ease;
+
+			&:focus {
+				transform: translateY(0);
+			}
+		}
+
+		button, input, select {
 			font: inherit;
 		}
 
@@ -261,7 +286,17 @@
 			padding: 6rem 0;
 			border-top: var(--border);
 
+			&.is-deferred {
+				content-visibility: auto;
+				contain-intrinsic-size: auto none auto 720px;
+			}
+
 			.section-head {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 1rem 1.5rem;
 				margin-bottom: 2.25rem;
 			}
 
@@ -272,6 +307,14 @@
 				font-weight: 700;
 				letter-spacing: -.03em;
 				line-height: .94;
+			}
+
+			.section-stat {
+				margin: 0;
+				color: var(--color-subtle);
+				font-size: .85rem;
+				font-weight: 600;
+				font-variant-numeric: tabular-nums;
 			}
 		}
 
@@ -393,7 +436,7 @@
 				background: var(--ink);
 			}
 
-			.preview-tab, .preview-align-button {
+			.preview-tab, .preview-align-button, .preview-reset-button {
 				border: 0;
 				border-radius: 999px;
 				background: transparent;
@@ -406,10 +449,10 @@
 				transition: background .2s ease, color .2s ease;
 
 				&:hover:not(.is-active) {
-					color: var(--color-base); 
+					color: var(--color-base);
 				}
 
-				&:focus-visible { 
+				&:focus-visible {
 					outline: 2px solid var(--terra-light);
 					outline-offset: 2px;
 				}
@@ -417,6 +460,20 @@
 				&.is-active {
 					background: var(--color-base);
 					color: var(--ink);
+				}
+			}
+
+			.preview-reset-button {
+				border: var(--border);
+				background: var(--ink);
+				padding: 0.75rem 1.05rem;
+
+				&:hover {
+					border-color: rgba(255, 255, 255, .24);
+				}
+
+				&[hidden] {
+					display: none;
 				}
 			}
 
@@ -455,23 +512,22 @@
 			grid-row: 3 / 5;
 			border-right: var(--border);
 			border-bottom: var(--border);
-			pointer-events: none;
 
 			.symbol-pill {
+				position: relative;
 				display: flex;
 				align-items: center;
 				gap: 0.5rem;
 				width: max-content;
 				max-width: calc(100% - 20px);
-				padding: 0.75rem 1.5rem;
+				padding: 0.65rem 1.25rem;
 				border-radius: 999px;
 				background: #fff;
 				color: var(--ink);
-				font-size: 1.1rem;
+				font-size: 1.05rem;
 				font-weight: 700;
 				text-align: center;
 				box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
-				pointer-events: none;
 
 				.symbol-pill-icon {
 					font-family: var(--zwyf);
@@ -609,9 +665,9 @@
 
 			div {
 				display: flex;
-				align-items: baseline;
+				align-items: center;
 				justify-content: space-between;
-				gap: 0.75rem; 
+				gap: 0.75rem;
 				padding-bottom: 0.5rem;
 				border-bottom: var(--border);
 			}
@@ -620,9 +676,14 @@
 				color: var(--color-subtle);
 				font-size: .7rem;
 				font-weight: 700;
+				flex: none;
 			}
 
 			dd {
+				display: flex;
+				align-items: center;
+				justify-content: flex-end;
+				gap: 0.4rem;
 				margin: 0;
 				color: var(--color-base);
 				font-size: .78rem;
@@ -631,11 +692,157 @@
 			}
 		}
 
+		.copy {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+			flex: none;
+		}
+
+		.copy-button {
+			display: grid;
+			place-items: center;
+			min-inline-size: 26px;
+			min-block-size: 26px;
+			padding: 0.25rem;
+			border: var(--border);
+			border-radius: 6px;
+			background: rgba(255, 255, 255, .04);
+			color: var(--tan);
+			transition: background .15s ease, color .15s ease, border-color .15s ease;
+
+			svg {
+				width: 14px;
+				height: 14px;
+			}
+
+			.icon-check {
+				display: none;
+			}
+
+			&:hover {
+				background: rgba(255, 255, 255, .1);
+				color: var(--color-base);
+			}
+
+			&[data-copied] {
+				border-color: var(--terra-light);
+				color: var(--terra-light);
+
+				.icon-copy { display: none; }
+				.icon-check { display: block; }
+			}
+
+			&[data-failed] {
+				border-color: #e05252;
+				color: #ff8a8a;
+			}
+		}
+
+		.symbol-pill .copy-button {
+			border-color: rgba(22, 15, 12, .16);
+			background: rgba(22, 15, 12, .06);
+			color: var(--ink);
+
+			&:hover {
+				background: rgba(22, 15, 12, .14);
+				color: var(--ink);
+			}
+
+			&[data-copied] {
+				border-color: var(--terra);
+				color: var(--terra);
+			}
+		}
+
+		.copy-tip {
+			position: absolute;
+			inset-block-end: calc(100% + 6px);
+			inset-inline-end: 0;
+			padding: 0.25rem 0.5rem;
+			border-radius: 5px;
+			background: var(--color-base);
+			color: var(--ink);
+			font-family: var(--body);
+			font-size: .68rem;
+			font-weight: 700;
+			white-space: nowrap;
+			pointer-events: none;
+			opacity: 0;
+			transform: translateY(3px);
+			transition: opacity .15s ease, transform .15s ease;
+
+			&:not(:empty) {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.charset-panel {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		.charset-toolbar {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem;
+			padding: 0.75rem 1rem;
+			border-bottom: var(--border);
+			background: rgba(22, 15, 12, .55);
+
+			input, select {
+				min-height: 36px;
+				padding: 0.4rem 0.7rem;
+				border: var(--border);
+				border-radius: 6px;
+				background: var(--ink);
+				color: var(--color-base);
+				font-size: .8rem;
+			}
+
+			input {
+				flex: 1 1 170px;
+				min-width: 0;
+
+				&::placeholder {
+					color: var(--color-subtle);
+				}
+			}
+
+			select {
+				flex: 1 1 190px;
+				max-width: 100%;
+			}
+		}
+
+		.charset-count {
+			margin-left: auto;
+			color: var(--color-subtle);
+			font-size: .75rem;
+			font-variant-numeric: tabular-nums;
+			white-space: nowrap;
+		}
+
 		.glyph-map {
 			position: relative;
-			max-height: 560px;
+			flex: none;
+			height: 500px;
 			overflow: auto;
 			scrollbar-gutter: stable;
+			contain: layout style paint;
+		}
+
+		.glyph-empty {
+			display: grid;
+			place-items: center;
+			height: 100%;
+			padding: 2rem;
+			color: var(--color-subtle);
+			font-size: .9rem;
+			text-align: center;
 		}
 
 		.glyph-viewport {
@@ -647,8 +854,13 @@
 			position: absolute;
 			display: grid;
 			place-items: center;
+			padding: 0;
+			border: 0;
 			border-right: var(--border);
 			border-bottom: var(--border);
+			border-radius: 0;
+			background: transparent;
+			color: var(--color-base);
 			font-family: var(--zwyf);
 			font-size: clamp(1.1rem, 2vw, 1.65rem);
 			outline: 0;
@@ -658,6 +870,12 @@
 			&:focus-visible {
 				background: var(--color-base);
 				color: var(--ink);
+			}
+
+			&:focus-visible {
+				outline: 2px solid var(--terra-light);
+				outline-offset: -2px;
+				z-index: 1;
 			}
 
 			&.is-selected {
@@ -861,7 +1079,7 @@
 			}
 
 			.glyph-map {
-				max-height: 440px;
+				height: 420px;
 			}
 
 			.charset-feature {
@@ -885,27 +1103,36 @@
 			* {
 				transition-duration: .01ms !important;
 			}
+
+			.copy-tip {
+				transform: none;
+				transition: opacity .15s ease !important;
+			}
 		}
 	</style>
 </head>
 <body>
 	<div class="page-shell">
+		<a class="skip-link" href="#heroTitle" data-i18n="skipToContent">Skip to main content</a>
 		<header class="container site-header">
 			<a class="brand" href="#top" aria-label="DOORS Wiki home">
-				<img class="brand-icon" src="assets/doors-wiki-zh-icon.png" alt="">
+				<picture>
+					<source srcset="assets/doors-wiki-zh-icon.webp" type="image/webp">
+					<img class="brand-icon" src="assets/doors-wiki-zh-icon.png" alt="" width="38" height="38" fetchpriority="high">
+				</picture>
 			</a>
 			<div class="header-actions">
-				<a class="button button-primary" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="installFont">Get the font</span><span class="button-arrow">↓</span></a>
-				<div class="language-switcher" aria-label="Language selector">
-					<button class="active" type="button" data-language="en">EN</button>
-					<button type="button" data-language="zh">简</button>
+				<a class="button button-primary" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="installFont">Get the font</span><span class="button-arrow" aria-hidden="true">↓</span></a>
+				<div class="language-switcher" role="group" aria-label="Language selector">
+					<button class="active" type="button" data-language="en" aria-pressed="true">EN</button>
+					<button type="button" data-language="zh" aria-pressed="false">简</button>
 				</div>
 			</div>
 		</header>
 
 		<main id="top">
 			<section class="container hero">
-				<h1 data-i18n="heroTitle">The font for <span class="doors-font">DOORS</span> players</h1>
+				<h1 id="heroTitle" tabindex="-1" data-i18n="heroTitle">The font for <span class="doors-font">DOORS</span> players</h1>
 				<p class="hero-copy" data-i18n="heroCopy">An open-source font developed by the Chinese DOORS Wiki.</p>
 				<div class="features">
 					<article class="feature"><h3 data-i18n="featureOneTitle">CJK first</h3><p data-i18n="featureOneCopy">Simplified and Traditional Chinese, Japanese, punctuation, and Unicode characters.</p></article>
@@ -919,7 +1146,8 @@
 					<div class="section-head"><h2 class="section-title" data-i18n="previewTitle">Try the font</h2></div>
 					<div class="preview-panel">
 						<div class="preview-output" id="previewOutput" data-mode="headline" data-align="center">
-							<p class="preview-text">Welcome to the DOORS Wiki. 欢迎来到 DOORS Wiki。</p>
+							<p class="preview-text">Welcome to the DOORS Wiki.
+欢迎来到 DOORS 中文维基。</p>
 						</div>
 						<div class="preview-controls">
 							<div class="preview-tabs" role="group" aria-label="Preview sample">
@@ -938,51 +1166,117 @@
 									<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M2 4h14M2 8h14M2 12h14M2 16h14"/></svg>
 								</button>
 							</div>
+							<button class="preview-reset-button" id="previewReset" type="button" hidden data-i18n="previewReset">Reset</button>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<section class="section">
+			<section class="section is-deferred" id="symbols">
 				<div class="container">
 					<div class="section-head"><h2 class="section-title" data-i18n="symbolsTitle">Symbols included</h2></div>
-					<div class="symbols" id="symbolMap" aria-label="DOORS symbols">
+					<div class="symbols" id="symbolMap" role="group" aria-label="DOORS symbols">
 						<div class="symbol-hole">
-							<div class="symbol-pill" aria-hidden="true">
+							<div class="symbol-pill">
 								<span class="symbol-pill-icon" id="symbolPillIcon">🚪</span>
 								<span id="symbolPillLabel">DOORS symbols</span>
+								<span class="copy">
+									<button type="button" class="copy-button" command="--copy" commandfor="symbolPillIcon" aria-label="Copy symbol">
+										<svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+										<svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+									</button>
+									<span class="copy-tip" role="status"></span>
+								</span>
 							</div>
 						</div>
 					</div>
 				</div>
 			</section>
 
-			<section class="section">
+			<section class="section is-deferred" id="charset">
 				<div class="container">
-					<div class="section-head"><h2 class="section-title" data-i18n="charsetTitle">Character map</h2></div>
+					<div class="section-head">
+						<h2 class="section-title" data-i18n="charsetTitle">Character map</h2>
+						<p class="section-stat" id="charsetStat"></p>
+					</div>
 					<div class="charset">
 						<div class="charset-feature">
 							<p data-i18n="glyphCopy">The map comes from the shipped WOFF2 file. Click a glyph to see its codepoint, HTML entity, and CSS escape.</p>
 							<div class="glyph-focus" id="glyphFocus" aria-hidden="true">维</div>
 							<dl class="glyph-meta" aria-live="polite">
-								<div><dt data-i18n="metaName">Name</dt><dd id="glyphName">CJK</dd></div>
-								<div><dt data-i18n="metaCodepoint">Codepoint</dt><dd id="glyphCodepoint">U+7EF4</dd></div>
-								<div><dt data-i18n="metaHtml">HTML</dt><dd id="glyphHtml">&amp;#x7EF4;</dd></div>
-								<div><dt data-i18n="metaCss">CSS</dt><dd id="glyphCss">\7EF4</dd></div>
+								<div>
+									<dt data-i18n="metaName">Name</dt>
+									<dd>
+										<span id="glyphName">CJK</span>
+										<span class="copy">
+											<button type="button" class="copy-button" command="--copy" commandfor="glyphFocus" aria-label="Copy character">
+												<svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+												<svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+											</button>
+											<span class="copy-tip" role="status"></span>
+										</span>
+									</dd>
+								</div>
+								<div>
+									<dt data-i18n="metaCodepoint">Codepoint</dt>
+									<dd>
+										<span id="glyphCodepoint">U+7EF4</span>
+										<span class="copy">
+											<button type="button" class="copy-button" command="--copy" commandfor="glyphCodepoint" aria-label="Copy codepoint">
+												<svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+												<svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+											</button>
+											<span class="copy-tip" role="status"></span>
+										</span>
+									</dd>
+								</div>
+								<div>
+									<dt data-i18n="metaHtml">HTML</dt>
+									<dd>
+										<span id="glyphHtml">&amp;#x7EF4;</span>
+										<span class="copy">
+											<button type="button" class="copy-button" command="--copy" commandfor="glyphHtml" aria-label="Copy HTML entity">
+												<svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+												<svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+											</button>
+											<span class="copy-tip" role="status"></span>
+										</span>
+									</dd>
+								</div>
+								<div>
+									<dt data-i18n="metaCss">CSS</dt>
+									<dd>
+										<span id="glyphCss">\7EF4</span>
+										<span class="copy">
+											<button type="button" class="copy-button" command="--copy" commandfor="glyphCss" aria-label="Copy CSS escape">
+												<svg class="icon-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/></svg>
+												<svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 6.5 12 13 4.5"/></svg>
+											</button>
+											<span class="copy-tip" role="status"></span>
+										</span>
+									</dd>
+								</div>
 							</dl>
 						</div>
-						<div class="glyph-map" id="characterMap" aria-label="Complete character map"></div>
+						<div class="charset-panel">
+							<div class="charset-toolbar">
+								<input type="search" id="glyphSearch" placeholder="Search char or U+XXXX…" aria-label="Search character or Unicode codepoint">
+								<select id="glyphBlock" aria-label="Filter by Unicode block"></select>
+								<span class="charset-count" id="glyphCount"></span>
+							</div>
+							<div class="glyph-map" id="characterMap" role="group" aria-label="Complete character map"></div>
+						</div>
 					</div>
 				</div>
 			</section>
 
-			<section class="section" id="install">
+			<section class="section is-deferred" id="install">
 				<div class="container install-grid">
-					<div class="install-copy"><h2 data-i18n="installTitle">Install it</h2><p data-i18n="installCopy">Choose TTF or OTF for desktop apps. Use WOFF2 on the web. Install one desktop format only.</p><a class="button" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="viewReleases">View releases</span><span class="button-arrow">↗</span></a></div>
+					<div class="install-copy"><h2 data-i18n="installTitle">Install it</h2><p data-i18n="installCopy">Choose TTF or OTF for desktop apps. Use WOFF2 on the web. Install one desktop format only.</p><a class="button" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span data-i18n="viewReleases">View releases</span><span class="button-arrow" aria-hidden="true">↗</span></a></div>
 					<div class="install-options">
-						<a class="install-option" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span><strong>TTF</strong><span data-i18n="ttfInfo">Desktop · widest compatibility</span></span><span class="option-arrow">↗</span></a>
-						<a class="install-option" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span><strong>OTF</strong><span data-i18n="otfInfo">Desktop · compact publishing format</span></span><span class="option-arrow">↗</span></a>
-						<a class="install-option" href="fonts/ZhongWeiYuanFangCJK-Regular.woff2" download><span><strong>WOFF2</strong><span data-i18n="woffInfo">Web · ready to self-host</span></span><span class="option-arrow">↓</span></a>
+						<a class="install-option" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span><strong>TTF</strong><span data-i18n="ttfInfo">Desktop · widest compatibility</span></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+						<a class="install-option" href="https://github.com/doorswiki/ZhongWeiYuanFang/releases/latest" target="_blank" rel="noreferrer"><span><strong>OTF</strong><span data-i18n="otfInfo">Desktop · compact publishing format</span></span><span class="option-arrow" aria-hidden="true">↗</span></a>
+						<a class="install-option" href="fonts/ZhongWeiYuanFangCJK-Regular.woff2" download><span><strong>WOFF2</strong><span data-i18n="woffInfo">Web · ready to self-host</span></span><span class="option-arrow" aria-hidden="true">↓</span></a>
 					</div>
 				</div>
 			</section>
@@ -991,11 +1285,14 @@
 		<footer class="container site-footer">
 			<div class="footer-brand">
 				<div class="footer-wordmark">
-					<img class="brand-wordmark" src="/assets/doors-wiki-wordmark.png" alt="DOORS Wiki">
+					<picture>
+						<source srcset="assets/doors-wiki-wordmark.webp" type="image/webp">
+						<img class="brand-wordmark" src="assets/doors-wiki-wordmark.png" alt="DOORS Wiki" width="120" height="54" loading="lazy" decoding="async">
+					</picture>
 				</div>
 				<!-- <span data-i18n="footer">DOORS Regular (ZhongWeiYuanFang) is maintained by the DOORS Chinese Wiki community.</span> -->
 			</div>
-			<div class="footer-links"><a href="https://zh.doorsgame.wiki" target="_blank" rel="noreferrer" aria-label="DOORS Wiki"><img class="footer-link-icon" src="assets/doors-wiki-zh-icon.png" alt=""></a><a href="https://github.com/doorswiki/ZhongWeiYuanFang" target="_blank" rel="noreferrer" aria-label="GitHub"><img class="footer-link-icon" src="assets/github.svg" alt=""></a><a href="OFL.txt">SIL OFL 1.1</a></div>
+			<div class="footer-links"><a href="https://zh.doorsgame.wiki" target="_blank" rel="noreferrer" aria-label="DOORS Wiki"><picture><source srcset="assets/doors-wiki-zh-icon.webp" type="image/webp"><img class="footer-link-icon" src="assets/doors-wiki-zh-icon.png" alt="" width="18" height="18" loading="lazy" decoding="async"></picture></a><a href="https://github.com/doorswiki/ZhongWeiYuanFang" target="_blank" rel="noreferrer" aria-label="GitHub"><img class="footer-link-icon" src="assets/github.svg" alt="" width="18" height="18" loading="lazy" decoding="async"></a><a href="OFL.txt">SIL OFL 1.1</a></div>
 		</footer>
 	</div>
 
@@ -1009,6 +1306,10 @@
 		const glyphCodepoint = document.querySelector("#glyphCodepoint");
 		const glyphHtml = document.querySelector("#glyphHtml");
 		const glyphCss = document.querySelector("#glyphCss");
+		const glyphSearch = document.querySelector("#glyphSearch");
+		const glyphBlock = document.querySelector("#glyphBlock");
+		const glyphCount = document.querySelector("#glyphCount");
+		const charsetStat = document.querySelector("#charsetStat");
 
 		const hex = (codePoint) => codePoint.toString(16).toUpperCase().padStart(4, "0");
 
@@ -1026,13 +1327,37 @@
 			return `U+${hex(codePoint)}`;
 		};
 
-		const glyphCodePoints = [];
+		const allGlyphCodePoints = [];
+		const groupSlices = [];
 		for (const group of fontData.groups) {
+			const start = allGlyphCodePoints.length;
 			for (const range of group.ranges) {
 				const [first, last = first] = range.split("-").map((value) => parseInt(value, 16));
-				for (let codePoint = first; codePoint <= last; codePoint += 1) glyphCodePoints.push(codePoint);
+				for (let codePoint = first; codePoint <= last; codePoint += 1) allGlyphCodePoints.push(codePoint);
 			}
+			groupSlices.push({ name: group.name, start, end: allGlyphCodePoints.length, count: allGlyphCodePoints.length - start });
 		}
+
+		let visibleGlyphs = allGlyphCodePoints;
+
+		const populateBlockOptions = () => {
+			const selected = glyphBlock.value || "all";
+			const fragment = document.createDocumentFragment();
+			const allOption = document.createElement("option");
+			allOption.value = "all";
+			allOption.textContent = currentLanguage === "zh"
+				? `\u5168\u90E8\u533A\u5757 (${allGlyphCodePoints.length.toLocaleString()})`
+				: `All blocks (${allGlyphCodePoints.length.toLocaleString()})`;
+			fragment.append(allOption);
+			groupSlices.forEach((group, index) => {
+				const option = document.createElement("option");
+				option.value = String(index);
+				option.textContent = `${group.name} (${group.count.toLocaleString()})`;
+				fragment.append(option);
+			});
+			glyphBlock.replaceChildren(fragment);
+			glyphBlock.value = selected;
+		};
 
 		const glyphViewport = document.createElement("div");
 		glyphViewport.className = "glyph-viewport";
@@ -1045,31 +1370,52 @@
 		let glyphRows = 1;
 		let glyphWindowStart = -1;
 		let glyphWindowEnd = -1;
-		let selectedIndex = Math.max(0, glyphCodePoints.indexOf(0x7EF4));
-		let tabStopIndex = selectedIndex;
+		let glyphMapMeasured = false;
+		let selectedCodePoint = 0x7EF4;
+		let tabStopIndex = Math.max(0, visibleGlyphs.indexOf(selectedCodePoint));
 
 		const glyphCell = (index) => {
-			const codePoint = glyphCodePoints[index];
-			const cell = document.createElement("span");
+			const codePoint = visibleGlyphs[index];
+			const char = String.fromCodePoint(codePoint);
+			const cell = document.createElement("button");
+			cell.type = "button";
 			cell.className = "glyph";
 			cell.dataset.index = index;
-			cell.dataset.char = String.fromCodePoint(codePoint);
-			cell.textContent = cell.dataset.char;
+			cell.dataset.char = char;
+			cell.textContent = char;
 			cell.title = `U+${hex(codePoint)}`;
+			cell.setAttribute("aria-label", `${char}, U+${hex(codePoint)}`);
 			cell.style.width = `${glyphCellSize}px`;
 			cell.style.height = `${glyphCellSize}px`;
 			cell.style.left = `${(index % glyphColumns) * glyphCellSize}px`;
 			cell.style.top = `${Math.floor(index / glyphColumns) * glyphCellSize}px`;
 			cell.tabIndex = index === tabStopIndex ? 0 : -1;
-			if (index === selectedIndex) cell.classList.add("is-selected");
+			if (codePoint === selectedCodePoint) {
+				cell.classList.add("is-selected");
+				cell.setAttribute("aria-pressed", "true");
+			} else {
+				cell.setAttribute("aria-pressed", "false");
+			}
 			return cell;
 		};
 
 		const renderGlyphWindow = () => {
+			if (!visibleGlyphs.length) {
+				glyphViewport.style.height = "100%";
+				const empty = document.createElement("p");
+				empty.className = "glyph-empty";
+				empty.textContent = currentLanguage === "zh" ? "\u672A\u627E\u5230\u5339\u914D\u7684\u5B57\u7B26\u3002" : "No matching glyphs found.";
+				glyphViewport.replaceChildren(empty);
+				glyphWindowStart = 0;
+				glyphWindowEnd = 0;
+				return;
+			}
+
+			if (!glyphMapMeasured || !characterMap.clientHeight) return;
 			const firstRow = Math.max(0, Math.floor(characterMap.scrollTop / glyphCellSize) - GLYPH_BUFFER_ROWS);
 			const lastRow = Math.min(glyphRows, Math.ceil((characterMap.scrollTop + characterMap.clientHeight) / glyphCellSize) + GLYPH_BUFFER_ROWS);
 			const start = firstRow * glyphColumns;
-			const end = Math.min(glyphCodePoints.length, lastRow * glyphColumns);
+			const end = Math.min(visibleGlyphs.length, lastRow * glyphColumns);
 			if (start === glyphWindowStart && end === glyphWindowEnd) return;
 
 			const focusedCell = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".glyph") : null;
@@ -1088,17 +1434,19 @@
 		};
 
 		const measureGlyphMap = () => {
-			const width = characterMap.clientWidth || 1;
+			const width = characterMap.clientWidth;
+			if (!width) return false;
+			glyphMapMeasured = true;
 			glyphColumns = Math.max(1, Math.floor(width / MIN_GLYPH_CELL));
 			glyphCellSize = width / glyphColumns;
-			glyphRows = Math.ceil(glyphCodePoints.length / glyphColumns);
+			glyphRows = Math.max(1, Math.ceil(visibleGlyphs.length / glyphColumns));
 			glyphViewport.style.height = `${glyphRows * glyphCellSize}px`;
 			glyphWindowStart = -1;
 			glyphWindowEnd = -1;
+			return true;
 		};
 
-		const showGlyph = (index) => {
-			const codePoint = glyphCodePoints[index];
+		const showGlyph = (codePoint) => {
 			glyphFocus.textContent = String.fromCodePoint(codePoint);
 			glyphNameOutput.textContent = glyphName(codePoint);
 			glyphCodepoint.textContent = `U+${hex(codePoint)}`;
@@ -1107,6 +1455,7 @@
 		};
 
 		const revealGlyph = (index) => {
+			if (!glyphMapMeasured || !characterMap.clientHeight) return;
 			const top = Math.floor(index / glyphColumns) * glyphCellSize;
 			if (top < characterMap.scrollTop || top + glyphCellSize > characterMap.scrollTop + characterMap.clientHeight) {
 				characterMap.scrollTop = Math.max(0, top - glyphCellSize * 2);
@@ -1114,12 +1463,16 @@
 		};
 
 		const selectGlyph = (index) => {
+			if (index < 0 || index >= visibleGlyphs.length) return;
 			const previous = glyphViewport.querySelector(".glyph.is-selected");
-			if (previous) previous.classList.remove("is-selected");
+			if (previous) {
+				previous.classList.remove("is-selected");
+				previous.setAttribute("aria-pressed", "false");
+			}
 			const previousTab = glyphViewport.querySelector('.glyph[tabindex="0"]');
 			if (previousTab) previousTab.tabIndex = -1;
 
-			selectedIndex = index;
+			selectedCodePoint = visibleGlyphs[index];
 			tabStopIndex = index;
 			revealGlyph(index);
 			renderGlyphWindow();
@@ -1127,19 +1480,66 @@
 			const cell = glyphViewport.querySelector(`.glyph[data-index="${index}"]`);
 			if (cell) {
 				cell.classList.add("is-selected");
+				cell.setAttribute("aria-pressed", "true");
 				cell.tabIndex = 0;
 			}
-			showGlyph(index);
+			showGlyph(selectedCodePoint);
 		};
 
-		measureGlyphMap();
-		selectGlyph(selectedIndex);
+		const updateCharsetStats = () => {
+			const formattedCount = visibleGlyphs.length.toLocaleString();
+			glyphCount.textContent = currentLanguage === "zh" ? `${formattedCount} \u5B57\u5F62` : `${formattedCount} glyphs`;
+			charsetStat.textContent = currentLanguage === "zh"
+				? `${fontData.total.toLocaleString()} \u4E2A\u5B57\u5F62 \u00B7 ${fontData.han.toLocaleString()} \u6C49\u5B57 \u00B7 ${fontData.blocks} \u4E2A Unicode \u533A\u5757`
+				: `${fontData.total.toLocaleString()} glyphs \u00B7 ${fontData.han.toLocaleString()} Han \u00B7 ${fontData.blocks} Unicode blocks`;
+		};
+
+		const applyGlyphFilter = () => {
+			const blockValue = glyphBlock.value;
+			const baseList = blockValue === "all" || !blockValue
+				? allGlyphCodePoints
+				: allGlyphCodePoints.slice(groupSlices[Number(blockValue)].start, groupSlices[Number(blockValue)].end);
+
+			const rawQuery = glyphSearch.value.trim();
+			if (!rawQuery) {
+				visibleGlyphs = baseList;
+			} else {
+				const hexMatch = rawQuery.match(/^(?:u\+|0x|\\u|\\)?([0-9a-f]{2,6})$/i);
+				const chars = Array.from(rawQuery);
+				const targetSet = new Set(chars.map((char) => char.codePointAt(0)));
+				const hexQuery = hexMatch ? hexMatch[1].toUpperCase() : null;
+				const exactHex = hexQuery ? parseInt(hexQuery, 16) : NaN;
+				visibleGlyphs = baseList.filter((cp) => {
+					if (targetSet.has(cp)) return true;
+					if (cp === exactHex) return true;
+					if (hexQuery && hex(cp).includes(hexQuery)) return true;
+					return false;
+				});
+			}
+
+			characterMap.scrollTop = 0;
+			const matchIndex = visibleGlyphs.indexOf(selectedCodePoint);
+			tabStopIndex = matchIndex >= 0 ? matchIndex : 0;
+			measureGlyphMap();
+			renderGlyphWindow();
+			if (visibleGlyphs.length && matchIndex < 0) {
+				selectGlyph(0);
+			}
+			updateCharsetStats();
+		};
+
+		let glyphSearchTimer = 0;
+		glyphSearch.addEventListener("input", () => {
+			clearTimeout(glyphSearchTimer);
+			glyphSearchTimer = setTimeout(applyGlyphFilter, 120);
+		});
+		glyphBlock.addEventListener("change", applyGlyphFilter);
 
 		let glyphFrame = 0;
 		characterMap.addEventListener("scroll", () => {
 			cancelAnimationFrame(glyphFrame);
 			glyphFrame = requestAnimationFrame(renderGlyphWindow);
-		});
+		}, { passive: true });
 
 		const symbolPill = document.querySelector(".symbol-pill");
 		const symbolPillIcon = document.querySelector("#symbolPillIcon");
@@ -1258,14 +1658,23 @@
 		fillSymbolGrid();
 
 		let fillFrame = 0;
-		window.addEventListener("resize", () => {
+		const scheduleLayoutSync = () => {
 			cancelAnimationFrame(fillFrame);
 			fillFrame = requestAnimationFrame(() => {
 				fillSymbolGrid();
-				measureGlyphMap();
-				renderGlyphWindow();
+				const wasMeasured = glyphMapMeasured;
+				if (measureGlyphMap()) {
+					if (!wasMeasured) revealGlyph(tabStopIndex);
+					renderGlyphWindow();
+				}
 			});
-		});
+		};
+		window.addEventListener("resize", scheduleLayoutSync);
+		if ("ResizeObserver" in window) {
+			const layoutObserver = new ResizeObserver(scheduleLayoutSync);
+			layoutObserver.observe(characterMap);
+			layoutObserver.observe(symbolMap);
+		}
 
 		let activeSymbol = null;
 
@@ -1300,15 +1709,10 @@
 			const cell = event.target.closest(".glyph");
 			if (!cell) return;
 			const index = Number(cell.dataset.index);
-			if (event.key === "Enter" || event.key === " ") {
-				event.preventDefault();
-				selectGlyph(index);
-				return;
-			}
 			const step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: glyphColumns, ArrowUp: -glyphColumns }[event.key];
 			if (!step) return;
 			event.preventDefault();
-			const next = Math.max(0, Math.min(glyphCodePoints.length - 1, index + step));
+			const next = Math.max(0, Math.min(visibleGlyphs.length - 1, index + step));
 			cell.tabIndex = -1;
 			tabStopIndex = next;
 			revealGlyph(next);
@@ -1317,8 +1721,57 @@
 			if (nextCell) nextCell.focus();
 		});
 
+		const copyTimers = new WeakMap();
+		const reportCopy = (button, ok) => {
+			const tip = button.nextElementSibling;
+			if (!tip) return;
+			clearTimeout(copyTimers.get(button));
+			button.removeAttribute("data-copied");
+			button.removeAttribute("data-failed");
+			const message = ok
+				? (currentLanguage === "zh" ? "已复制" : "Copied")
+				: (currentLanguage === "zh" ? "复制失败" : "Copy failed");
+			tip.textContent = "";
+			void button.offsetWidth;
+			button.setAttribute(ok ? "data-copied" : "data-failed", "");
+			requestAnimationFrame(() => { tip.textContent = message; });
+			copyTimers.set(button, setTimeout(() => {
+				button.removeAttribute("data-copied");
+				button.removeAttribute("data-failed");
+				tip.textContent = "";
+			}, 1800));
+		};
+
+		const copyFromTarget = async (button, target) => {
+			const text = target.matches("input, textarea") ? target.value : target.innerText.trim();
+			if (!text) return;
+			try {
+				await navigator.clipboard.writeText(text);
+				reportCopy(button, true);
+			} catch {
+				reportCopy(button, false);
+			}
+		};
+
+		if ("CommandEvent" in window) {
+			document.addEventListener("command", (event) => {
+				if (event.command === "--copy" && event.source && event.target) {
+					copyFromTarget(event.source, event.target);
+				}
+			}, true);
+		} else {
+			document.addEventListener("click", (event) => {
+				if (event.defaultPrevented) return;
+				const button = event.target.closest('button[command="--copy"]');
+				if (!button) return;
+				const target = document.getElementById(button.getAttribute("commandfor"));
+				if (target) copyFromTarget(button, target);
+			});
+		}
+
 		const copy = {
 			zh: {
+				skipToContent: "跳至主要内容",
 				heroTitle: "为 DOORS 玩家打造的字体",
 				heroCopy: "由 DOORS 中文维基 开发的开源字体。",
 				installFont: "获取字体",
@@ -1329,6 +1782,7 @@
 				featureThreeTitle: "自由使用",
 				featureThreeCopy: "采用 SIL OFL 1.1 协议，可用于视频、模组、维基、设计与商业项目。",
 				previewTitle: "试用字体",
+				previewReset: "重置",
 				symbolsTitle: "内置符号",
 				charsetTitle: "字符地图",
 				glyphCopy: "字符地图来自随附的 WOFF2 文件。点击字形，查看码位、HTML 实体与 CSS 转义。",
@@ -1352,22 +1806,49 @@
 		const previewOutput = document.querySelector("#previewOutput");
 		const previewTabs = Array.from(document.querySelectorAll(".preview-tab"));
 		const previewAlignButtons = Array.from(document.querySelectorAll(".preview-align-button"));
+		const previewResetButton = document.querySelector("#previewReset");
+
+		let currentLanguage = "en";
+
+		const defaultPreviewTexts = {
+			headline: "Welcome to the DOORS Wiki.\n欢迎来到 DOORS 中文维基。",
+			numbers: "0123456789 £4.99\n→ $12,000 10:45",
+			body: {
+				en: "It smells the candy, takes a bite\nMany thin legs carry it out of sight\nThe shadows shriek when held too tight\nThe picture crawls out of the light\n\nIts hands are soft, its hands are cold\nThey gather where the drawers are old\nLook at the floor and walk alone\nThe face wants what you call your own\n\nTake what you can, do not look back\nThe dark is deadly, so stay on track",
+				zh: "它嗅到糖香，咬下一口，\n无数细腿将它拖出视野尽头。\n抓得太紧，阴影便尖声嘶吼，\n画作正从光里缓缓爬走。\n\n它的手柔软，它的手冰凉，\n它们聚在陈旧的抽屉旁。\n低头看地，独自一人走，\n那张脸想夺走你的所有。\n\n拿上你能拿的，千万别回望，\n黑暗致命，紧跟既定方向。"
+			}
+		};
+
+		const getDefaultPreviewText = (mode, lang = currentLanguage) => {
+			const entry = defaultPreviewTexts[mode];
+			return typeof entry === "string" ? entry : entry[lang] || entry.en;
+		};
 
 		const previewSamples = {
-			headline: {
-				text: "Welcome to the DOORS Wiki. 欢迎来到 DOORS Wiki。"
-			},
-			numbers: {
-				text: "0123456789 £4.99\n→ $12,000 10:45"
-			},
-			body: {
-				text: "It smells the candy, takes a bite\nMany thin legs carry it out of sight\nThe shadows shriek when held too tight\nThe picture crawls out of the light\n\nIts hands are soft, its hands are cold\nThey gather where the drawers are old\nLook at the floor and walk alone\nThe face wants what you call your own\n\nTake what you can, do not look back\nThe dark is deadly, so stay on track",
-				attribution: "— Narrator, The Candy Vault"
-			}
+			headline: { text: defaultPreviewTexts.headline },
+			numbers: { text: defaultPreviewTexts.numbers },
+			body: { text: defaultPreviewTexts.body.en, attribution: "— Narrator, The Candy Vault" }
 		};
 
 		let previewMode = "headline";
 		let previewAlign = "center";
+
+		const updatePreviewResetVisibility = () => {
+			previewResetButton.hidden = previewSamples[previewMode].text === getDefaultPreviewText(previewMode);
+		};
+
+		const insertPlainText = (plainText) => {
+			const selection = window.getSelection();
+			if (!selection || !selection.rangeCount) return;
+			const range = selection.getRangeAt(0);
+			range.deleteContents();
+			const textNode = document.createTextNode(plainText);
+			range.insertNode(textNode);
+			range.setStartAfter(textNode);
+			range.collapse(true);
+			selection.removeAllRanges();
+			selection.addRange(range);
+		};
 
 		const renderPreview = () => {
 			const sample = previewSamples[previewMode];
@@ -1377,15 +1858,19 @@
 			const text = document.createElement("p");
 			text.className = "preview-text";
 			text.contentEditable = "true";
+			text.spellcheck = false;
 			text.textContent = sample.text;
 			text.setAttribute("aria-label", `Editable ${previewMode} sample`);
 			text.addEventListener("input", () => {
 				sample.text = text.innerText;
+				updatePreviewResetVisibility();
 			});
 			text.addEventListener("paste", (event) => {
 				event.preventDefault();
 				const pastedText = event.clipboardData ? event.clipboardData.getData("text/plain") : "";
-				document.execCommand("insertText", false, pastedText);
+				insertPlainText(pastedText);
+				sample.text = text.innerText;
+				updatePreviewResetVisibility();
 			});
 			previewOutput.append(text);
 			if (sample.attribution) {
@@ -1394,6 +1879,7 @@
 				attribution.textContent = sample.attribution;
 				previewOutput.append(attribution);
 			}
+			updatePreviewResetVisibility();
 		};
 
 		const selectPreviewTab = (tab) => {
@@ -1418,13 +1904,16 @@
 
 		for (const tab of previewTabs) tab.addEventListener("click", () => selectPreviewTab(tab));
 		for (const button of previewAlignButtons) button.addEventListener("click", () => selectPreviewAlign(button));
+		previewResetButton.addEventListener("click", () => {
+			previewSamples[previewMode].text = getDefaultPreviewText(previewMode);
+			renderPreview();
+		});
 
 		renderPreview();
 
 		const i18nNodes = Array.from(document.querySelectorAll("[data-i18n]"));
 		const originalContent = new Map(i18nNodes.map((element) => [element, element.textContent]));
 		const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
-		let currentLanguage = "en";
 
 		const renderHeroTitle = (element, text) => {
 			element.replaceChildren();
@@ -1440,10 +1929,29 @@
 			});
 		};
 
-		const setLanguage = (language) => {
+		const syncLocalizedControls = (previousLanguage) => {
+			if (previewSamples.body.text === getDefaultPreviewText("body", previousLanguage)) {
+				previewSamples.body.text = getDefaultPreviewText("body", currentLanguage);
+				if (previewMode === "body") renderPreview();
+			} else if (previewMode === "body") {
+				updatePreviewResetVisibility();
+			}
+			glyphSearch.placeholder = currentLanguage === "zh" ? "搜索字符或 U+XXXX…" : "Search char or U+XXXX…";
+			populateBlockOptions();
+			updateCharsetStats();
+			if (!visibleGlyphs.length) {
+				glyphWindowStart = -1;
+				renderGlyphWindow();
+			}
+		};
+
+		const setLanguage = (language, { updateUrl = true } = {}) => {
 			const lang = language === "zh" ? "zh" : "en";
-			if (window.location.hash !== `#${lang}`) window.location.hash = lang;
+			if (updateUrl && window.location.hash !== `#${lang}`) {
+				history.replaceState(null, "", `#${lang}`);
+			}
 			if (lang === currentLanguage) return;
+			const previousLanguage = currentLanguage;
 			currentLanguage = lang;
 			document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
 			for (const element of i18nNodes) {
@@ -1453,15 +1961,30 @@
 				}
 				element.textContent = lang === "zh" ? copy.zh[element.dataset.i18n] : originalContent.get(element);
 			}
-			for (const item of languageButtons) item.classList.toggle("active", item.dataset.language === lang);
+			for (const item of languageButtons) {
+				const active = item.dataset.language === lang;
+				item.classList.toggle("active", active);
+				item.setAttribute("aria-pressed", String(active));
+			}
+			syncLocalizedControls(previousLanguage);
 		};
 
 		languageButtons.forEach((button) => {
 			button.addEventListener("click", () => setLanguage(button.dataset.language));
 		});
 
-		if (window.location.hash === "#zh") setLanguage("zh");
-		else if (window.location.hash === "#en") setLanguage("en");
+		window.addEventListener("hashchange", () => {
+			if (window.location.hash === "#zh") setLanguage("zh", { updateUrl: false });
+			else if (window.location.hash === "#en") setLanguage("en", { updateUrl: false });
+		});
+
+		populateBlockOptions();
+		measureGlyphMap();
+		selectGlyph(tabStopIndex);
+		updateCharsetStats();
+
+		if (window.location.hash === "#zh") setLanguage("zh", { updateUrl: false });
+		else if (window.location.hash === "#en") setLanguage("en", { updateUrl: false });
 	</script>
 </body>
 </html>
