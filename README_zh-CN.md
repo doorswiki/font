@@ -53,8 +53,8 @@
 
 ```css
 @font-face {
-  font-family: 'doorsfont';
-  src: url('https://cdn.jsdelivr.net/gh/doorswiki/ZhongWeiYuanFang@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2') format('woff2');
+  font-family: "doorsfont";
+  src: url("https://cdn.jsdelivr.net/gh/doorswiki/ZhongWeiYuanFang@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -65,12 +65,12 @@
 
 ```css
 body {
-  font-family: 'doorsfont', sans-serif;
+  font-family: "doorsfont", sans-serif;
 }
 ```
 
 > [!NOTE]
-> 若自行托管字体文件，可将 `src` 指向自己的副本，例如 `url('/fonts/ZhongWeiYuanFangCJK-Regular.woff2')`。建议保留 `format('woff2')` 提示与 `font-display: swap`，让文字在字体加载期间保持可见。
+> 若自行托管字体文件，可将 `src` 指向自己的副本，例如 `url("/fonts/ZhongWeiYuanFangCJK-Regular.woff2")`。建议保留 `format("woff2")` 提示与 `font-display: swap`，让文字在字体加载期间保持可见。
 
 ## 从源码生成
 
