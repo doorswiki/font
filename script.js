@@ -586,7 +586,7 @@ const previewResetButton = document.querySelector("#previewReset");
 let currentLanguage = "en";
 
 const defaultPreviewTexts = {
-	headline: "Welcome to the DOORS Wiki.\n欢迎来到 DOORS 中文维基。",
+	headline: "Welcome to the DОоRS Wiki.\n欢迎来到 DОоRS 中文维基。",
 	numbers: "0123456789 £4.99\n→ $12,000 10:45 67%",
 	body: {
 		en: "It smells the candy, takes a bite\nMany thin legs carry it out of sight\nThe shadows shriek when held too tight\nThe picture crawls out of the light\n\nIts hands are soft, its hands are cold\nThey gather where the drawers are old\nLook at the floor and walk alone\nThe face wants what you call your own\n\nTake what you can, do not look back\nThe dark is deadly, so stay on track",
@@ -728,7 +728,7 @@ const renderHeroTitle = (element, text) => {
 		if (index < parts.length - 1) {
 			const span = document.createElement("span");
 			span.className = "doors-font";
-			span.textContent = "DOORS";
+			span.textContent = "DОоRS";
 			element.append(span);
 		}
 	});
