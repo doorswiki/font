@@ -1,0 +1,47 @@
+name: Publish Font Assets
+
+on:
+  workflow_call:
+    inputs:
+      release_tag:
+        required: true
+        type: string
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release tag to receive the font files
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-font-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the release source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.release_tag }}
+
+      - name: Assemble font files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          find fonts -maxdepth 1 -type f \( -name '*.ttf' -o -name '*.otf' -o -name '*.woff2' \) -print -exec cp {} dist/ \;
+          test "$(find dist -maxdepth 1 -type f | wc -l)" -gt 0
+
+      - name: Validate font files
+        run: |
+          python -m pip install --disable-pip-version-check 'fonttools[woff]'
+          python -m fontTools.ttLib.ttx -l dist/*
+
+      - name: Attach font files to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+        run: gh release upload "$RELEASE_TAG" dist/*.ttf dist/*.otf dist/*.woff2 --clobber
