@@ -195,6 +195,14 @@ const updateCharsetStats = () => {
 		: `${fontData.total.toLocaleString()} glyphs \u00B7 ${fontData.han.toLocaleString()} Han \u00B7 ${fontData.blocks} Unicode blocks`;
 };
 
+const parseGlyphCodePoint = (query) => {
+	const match = query.match(/^(?:u\+|0x|\\u?|&#x)([0-9a-f]{1,6});?$/i);
+	if (!match) return null;
+
+	const codePoint = parseInt(match[1], 16);
+	return codePoint <= 0x10FFFF ? codePoint : null;
+};
+
 const applyGlyphFilter = () => {
 	const blockValue = glyphBlock.value;
 	const baseList = blockValue === "all" || !blockValue
@@ -205,17 +213,14 @@ const applyGlyphFilter = () => {
 	if (!rawQuery) {
 		visibleGlyphs = baseList;
 	} else {
-		const hexMatch = rawQuery.match(/^(?:u\+|0x|\\u|\\)?([0-9a-f]{2,6})$/i);
-		const chars = Array.from(rawQuery);
-		const targetSet = new Set(chars.map((char) => char.codePointAt(0)));
-		const hexQuery = hexMatch ? hexMatch[1].toUpperCase() : null;
-		const exactHex = hexQuery ? parseInt(hexQuery, 16) : NaN;
-		visibleGlyphs = baseList.filter((cp) => {
-			if (targetSet.has(cp)) return true;
-			if (cp === exactHex) return true;
-			if (hexQuery && hex(cp).includes(hexQuery)) return true;
-			return false;
-		});
+		const codePoint = parseGlyphCodePoint(rawQuery);
+		if (codePoint !== null) {
+			visibleGlyphs = baseList.filter((cp) => cp === codePoint);
+		} else {
+			const chars = Array.from(rawQuery);
+			const targetSet = new Set(chars.map((char) => char.codePointAt(0)));
+			visibleGlyphs = baseList.filter((cp) => targetSet.has(cp));
+		}
 	}
 
 	characterMap.scrollTop = 0;
@@ -741,7 +746,7 @@ const syncLocalizedControls = (previousLanguage) => {
 	} else if (previewMode === "body") {
 		updatePreviewResetVisibility();
 	}
-	glyphSearch.placeholder = currentLanguage === "zh" ? "搜索字符或 U+XXXX…" : "Search char or U+XXXX…";
+	glyphSearch.placeholder = currentLanguage === "zh" ? "搜索字符、U+XXXX 或 \\XXXX…" : "Search char, U+XXXX, or \\XXXX…";
 	populateBlockOptions();
 	updateCharsetStats();
 	if (!visibleGlyphs.length) {
