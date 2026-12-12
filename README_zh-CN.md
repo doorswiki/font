@@ -40,8 +40,8 @@
 
 在 [`fonts/`](fonts/) 目录中任选一种格式下载安装：
 
-- **[`中维圆方_CJK_SC_TC_JP.ttf`](fonts/中维圆方_CJK_SC_TC_JP.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
-- **[`中维圆方_CJK_SC_TC_JP.otf`](fonts/中维圆方_CJK_SC_TC_JP.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
+- **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
+- **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
 - **[`ZhongWeiYuanFangCJK-Regular.woff2`](fonts/ZhongWeiYuanFangCJK-Regular.woff2)** — 网页专用 WOFF2 格式，体积最小，适合网站与 Web 应用
 
 > [!TIP]
@@ -105,8 +105,8 @@ ZhongWeiYuanFang/
 ├── assets/
 │   └── specimen.png               # 效果样张
 ├── fonts/
-│   ├── 中维圆方_CJK_SC_TC_JP.ttf   # TrueType 成品
-│   ├── 中维圆方_CJK_SC_TC_JP.otf   # OpenType CFF 成品
+│   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType 成品
+│   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF 成品
 │   └── ZhongWeiYuanFangCJK-Regular.woff2  # WOFF2 网页字体
 ├── src/
 │   └── doors_font_maker.py        # 字体生成脚本

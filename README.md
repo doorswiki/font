@@ -40,8 +40,8 @@ Covers **33,746** Unicode characters, focusing on Simplified Chinese, Traditiona
 
 Download any format from the [`fonts/`](fonts/) directory:
 
-- **[`中维圆方_CJK_SC_TC_JP.ttf`](fonts/中维圆方_CJK_SC_TC_JP.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
-- **[`中维圆方_CJK_SC_TC_JP.otf`](fonts/中维圆方_CJK_SC_TC_JP.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
+- **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
+- **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
 - **[`ZhongWeiYuanFangCJK-Regular.woff2`](fonts/ZhongWeiYuanFangCJK-Regular.woff2)** — Web-optimized WOFF2; smallest file size for websites and web apps
 
 > [!TIP]
@@ -105,8 +105,8 @@ ZhongWeiYuanFang/
 ├── assets/
 │   └── specimen.png               # Font specimen preview
 ├── fonts/
-│   ├── 中维圆方_CJK_SC_TC_JP.ttf   # TrueType font
-│   ├── 中维圆方_CJK_SC_TC_JP.otf   # OpenType CFF font
+│   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType font
+│   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF font
 │   └── ZhongWeiYuanFangCJK-Regular.woff2  # WOFF2 web font
 ├── src/
 │   └── doors_font_maker.py        # Font generation script
