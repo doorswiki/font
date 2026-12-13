@@ -27,6 +27,11 @@ jobs:
         with:
           ref: ${{ github.event.release.tag_name || inputs.release_tag }}
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
       - name: Assemble font files
         shell: bash
         run: |
@@ -38,7 +43,7 @@ jobs:
       - name: Validate font files
         run: |
           python -m pip install --disable-pip-version-check 'fonttools[woff]'
-          python -m fontTools.ttLib.ttx -l dist/*
+          python -m fontTools.ttx -l dist/*
 
       - name: Attach font files to the release
         env:
