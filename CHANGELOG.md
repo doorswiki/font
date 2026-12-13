@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.4](https://github.com/doorswiki/font/compare/v1.0.3...v1.0.4) (2026-12-13)
+
+
+### Bug Fixes
+
+* **fonts:** add Polish diacritics ([9ad09bf](https://github.com/doorswiki/font/commit/9ad09bf634b95d03594561dccbc85f965bdc1a26))
+
 ## [1.0.3](https://github.com/doorswiki/font/compare/v.1.0.2...v1.0.3) (2026-12-12)
 
 
