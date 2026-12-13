@@ -7,8 +7,8 @@
 [English](README.md) | **简体中文**
 
 [![License](https://img.shields.io/badge/License-SIL%20OFL%201.1-B96C00?style=flat-square)](OFL.txt)
-[![Characters](https://img.shields.io/badge/Unicode-33%2C746%20chars-2F1B15?style=flat-square)](#支持范围)
-[![Languages](https://img.shields.io/badge/CJK-SC%20%7C%20TC%20%7C%20JP-5C3A21?style=flat-square)](#支持范围)
+[![Characters](https://img.shields.io/badge/Unicode-33%2C763%20chars-2F1B15?style=flat-square)](#支持范围)
+[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20PL-5C3A21?style=flat-square)](#支持范围)
 
 [下载字体](#下载与安装) · [支持范围](#支持范围) · [从源码生成](#从源码生成) · [协议与致谢](#协议与致谢)
 
@@ -26,19 +26,20 @@
 
 ## 支持范围
 
-共收录 **33,746** 个 Unicode 字符，目前专注简中、繁中与日文：
+共收录 **33,763** 个 Unicode 字符（含 OpenType 连字字形），支持简中、繁中、日文与波兰语：
 
 | 语种 | 状态 | 收录内容 |
 | :--- | :---: | :--- |
 | **SC 简体中文** | ✅ | CJK 基本区（20,992）+ 扩展 A（6,592）+ 扩展 B+（2,369）+ 中文标点 |
 | **TC 繁体中文** | ✅ | Big5 / CJK 常用与生僻繁体字 |
 | **JP 日文** | ✅ | 平假名、片假名与常用日文汉字 |
+| **PL 波兰语** | ✅ | 完整 18 个波兰语变音字母（`Ą/ą`、`Ć/ć`、`Ę/ę`、`Ł/ł`、`Ń/ń`、`Ó/ó`、`Ś/ś`、`Ź/ź`、`Ż/ż`），基于原版 DOORS 拉丁风格制作 |
 | **KO_KR 韩文** | 🕒 | 暂未收录韩文谚文，**如有需要请开 Issue，有人用我们再做** |
-| **Latin & Emoji** | ✅ | 英文、数字、符号与 65 个 DOORS 自定义 Emoji（如 `🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`） |
+| **Latin & Emoji** | ✅ | 英文、数字、符号、65 个 DOORS 自定义 Emoji（如 `🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`），以及 DOORS Wiki 中/英文站图标（`🇨🇳` 通过 OpenType 连字显示中文站图标，`🔤` 显示英文站图标） |
 
 ## 下载与安装
 
-在 [`fonts/`](fonts/) 目录中任选一种格式下载安装：
+前往 [GitHub Releases](https://github.com/doorswiki/font/releases/latest) 下载最新版本，或在 [`fonts/`](fonts/) 目录中任选一种格式直接获取：
 
 - **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
 - **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
@@ -54,7 +55,7 @@
 ```css
 @font-face {
   font-family: "doorsfont";
-  src: url("https://cdn.jsdelivr.net/gh/doorswiki/ZhongWeiYuanFang@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -101,19 +102,19 @@ python3 src/doors_font_maker.py \
 ### 目录结构
 
 ```text
-ZhongWeiYuanFang/
+font/
 ├── assets/
-│   └── specimen.png               # 效果样张
+│   └── specimen.png                      # 效果样张
 ├── fonts/
 │   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType 成品
 │   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF 成品
-│   └── ZhongWeiYuanFangCJK-Regular.woff2  # WOFF2 网页字体
+│   └── ZhongWeiYuanFangCJK-Regular.woff2 # WOFF2 网页字体
 ├── src/
-│   └── doors_font_maker.py        # 字体生成脚本
-├── OFL.txt                        # SIL OFL 1.1 协议
-├── requirements.txt               # Python 依赖
-├── README.md                      # 英文说明文档
-└── README_zh-CN.md                # 简体中文说明文档
+│   └── doors_font_maker.py               # 字体生成脚本
+├── OFL.txt                               # SIL OFL 1.1 协议
+├── requirements.txt                      # Python 依赖
+├── README.md                             # 英文说明文档
+└── README_zh-CN.md                       # 简体中文说明文档
 ```
 
 </details>

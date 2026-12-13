@@ -7,8 +7,8 @@
 **English** | [简体中文](README_zh-CN.md)
 
 [![License](https://img.shields.io/badge/License-SIL%20OFL%201.1-B96C00?style=flat-square)](OFL.txt)
-[![Characters](https://img.shields.io/badge/Unicode-33%2C746%20chars-2F1B15?style=flat-square)](#language-coverage)
-[![Languages](https://img.shields.io/badge/CJK-SC%20%7C%20TC%20%7C%20JP-5C3A21?style=flat-square)](#language-coverage)
+[![Characters](https://img.shields.io/badge/Unicode-33%2C763%20chars-2F1B15?style=flat-square)](#language-coverage)
+[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20PL-5C3A21?style=flat-square)](#language-coverage)
 
 [Download](#download--install) · [Language Coverage](#language-coverage) · [Build from Source](#build-from-source) · [License & Credits](#license--credits)
 
@@ -26,19 +26,20 @@
 
 ## Language Coverage
 
-Covers **33,746** Unicode characters, focusing on Simplified Chinese, Traditional Chinese, and Japanese:
+Covers **33,763** Unicode characters (plus OpenType ligatures), supporting Simplified Chinese, Traditional Chinese, Japanese, and Polish:
 
 | Language / Script | Status | Coverage |
 | :--- | :---: | :--- |
 | **SC (Simplified Chinese)** | ✅ | CJK Unified Ideographs (20,992) + Ext-A (6,592) + Ext-B+ (2,369) + Chinese punctuation |
 | **TC (Traditional Chinese)** | ✅ | Common and extended Big5 / CJK Traditional Chinese characters |
 | **JP (Japanese)** | ✅ | Hiragana, Katakana, and common Japanese Kanji |
+| **PL (Polish)** | ✅ | Full Polish diacritics (`Ą/ą`, `Ć/ć`, `Ę/ę`, `Ł/ł`, `Ń/ń`, `Ó/ó`, `Ś/ś`, `Ź/ź`, `Ż/ż`) styled to match the DOORS Latin glyphs |
 | **KO_KR (Korean)** | 🕒 | Hangul is not included yet; **please open an Issue if you need it—we will build it on demand** |
-| **Latin & Emoji** | ✅ | Latin letters, digits, symbols, and 65 custom DOORS emojis (`🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`, etc.) |
+| **Latin & Emoji** | ✅ | Latin letters, digits, symbols, 65 custom DOORS emojis (`🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`, etc.), plus DOORS Wiki icons (`🇨🇳` for Chinese Wiki via OpenType ligature, `🔤` for English Wiki) |
 
 ## Download & Install
 
-Download any format from the [`fonts/`](fonts/) directory:
+Download the latest release from [GitHub Releases](https://github.com/doorswiki/font/releases/latest) or grab any format directly from [`fonts/`](fonts/):
 
 - **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
 - **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
@@ -54,7 +55,7 @@ Browsers load the WOFF2 file through CSS `@font-face` rather than the system fon
 ```css
 @font-face {
   font-family: "doorsfont";
-  src: url("https://cdn.jsdelivr.net/gh/doorswiki/ZhongWeiYuanFang@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -101,19 +102,19 @@ python3 src/doors_font_maker.py \
 ### Repository Structure
 
 ```text
-ZhongWeiYuanFang/
+font/
 ├── assets/
-│   └── specimen.png               # Font specimen preview
+│   └── specimen.png                      # Font specimen preview
 ├── fonts/
 │   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType font
 │   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF font
-│   └── ZhongWeiYuanFangCJK-Regular.woff2  # WOFF2 web font
+│   └── ZhongWeiYuanFangCJK-Regular.woff2 # WOFF2 web font
 ├── src/
-│   └── doors_font_maker.py        # Font generation script
-├── OFL.txt                        # SIL Open Font License 1.1
-├── requirements.txt               # Python dependencies
-├── README.md                      # English documentation
-└── README_zh-CN.md                # Simplified Chinese documentation
+│   └── doors_font_maker.py               # Font generation script
+├── OFL.txt                               # SIL Open Font License 1.1
+├── requirements.txt                      # Python dependencies
+├── README.md                             # English documentation
+└── README_zh-CN.md                       # Simplified Chinese documentation
 ```
 
 </details>
