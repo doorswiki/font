@@ -1,0 +1,31 @@
+# Changelog
+
+## [1.1.0](https://github.com/doorswiki/font/compare/v1.0.2...v1.1.0) (2026-12-12)
+
+
+### Features
+
+* add deployment workflow ([fadd6ff](https://github.com/doorswiki/font/commit/fadd6ffcd537948a07b367cd4cf46969ed60e123))
+* add site, update font with consistent numeric characters ([a4b46e8](https://github.com/doorswiki/font/commit/a4b46e8bf37b39681ae6b2ed290adcd7e0c2ffda))
+* attach font assets to releases ([6de1642](https://github.com/doorswiki/font/commit/6de1642839c0e72f8bc6f05c2df558a543fed87e))
+* **fonts:** add DOORS Wiki ZH and EN icons ([81b1a55](https://github.com/doorswiki/font/commit/81b1a553651e87641ef7856184147c71d68446e7))
+* initial release of 中维圆方 CJK SC/TC/JP font, source script, and README ([793ddf0](https://github.com/doorswiki/font/commit/793ddf0a01d12ec451aec48073c4742959c73668))
+* reposition some characters ([10ae623](https://github.com/doorswiki/font/commit/10ae623f2427c62f11d64442eaf12c520ed23aba))
+* set up release please workflow ([a862766](https://github.com/doorswiki/font/commit/a862766026c89602e9f28e733d6e75e192dc2fed))
+* **site:** optimize frontend performance, accessibility, and preview UX ([5746ee5](https://github.com/doorswiki/font/commit/5746ee5e1ccad992cf58a039d761032291048925))
+
+
+### Bug Fixes
+
+* fix discord link preview component  ([d92d613](https://github.com/doorswiki/font/commit/d92d6132f2ef53798330c0018e302a0003f0c6ea))
+* **fonts:** fix vertical metrics to prevent line overlap ([ad634ee](https://github.com/doorswiki/font/commit/ad634ee110330b4f5745dab72ddfd8293a989631))
+* **site:** increase mobile symbol pill font size to 1.5rem ([f8fed80](https://github.com/doorswiki/font/commit/f8fed80b10a8680061550f3a8ea991005c6d8e61))
+* **site:** make symbols pill a full-width two-row banner on mobile ([15e5242](https://github.com/doorswiki/font/commit/15e52422bb62658a3c6f14dd2b64dcfb13fb0299))
+* **site:** use Cyrillic O's in DOORS logo ([09c18e9](https://github.com/doorswiki/font/commit/09c18e93c86483239a6efa62486ce7d9f5aff5c7))
+* support css escapes in character map search ([2ff63dd](https://github.com/doorswiki/font/commit/2ff63dd24ce59cf32225281971e92e3b56f65b61))
+
+
+### Performance Improvements
+
+* **site:** use smaller icons instead ([69fdea2](https://github.com/doorswiki/font/commit/69fdea2d3f41b6ca220d5817e377405053228f2d))
+* **site:** virtualize glyph map and compress background texture ([364b772](https://github.com/doorswiki/font/commit/364b772623db6288fd041a7c0d804b8b95366a70))
