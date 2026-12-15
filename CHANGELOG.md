@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.5](https://github.com/doorswiki/font/compare/v1.0.4...v1.0.5) (2026-12-15)
+
+
+### Bug Fixes
+
+* **fonts:** match low quotation marks to the blocky closing quotes ([fa80dcb](https://github.com/doorswiki/font/commit/fa80dcbe8ec84c104f61890b8375233d046b2b92))
+
 ## [1.0.4](https://github.com/doorswiki/font/compare/v1.0.3...v1.0.4) (2026-12-13)
 
 
