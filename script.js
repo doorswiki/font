@@ -553,10 +553,10 @@ const copy = {
 	zh: {
 		skipToContent: "跳至主要内容",
 		heroTitle: "为 DOORS 玩家打造的字体",
-		heroCopy: "由 DOORS 中文维基 开发的开源字体。",
+		heroCopy: "由 DOORS 中文维基开发，覆盖中文、日文、拉丁字母与波兰语字母的开源多语言字体。",
 		installFont: "获取字体",
-		featureOneTitle: "CJK 优先",
-		featureOneCopy: "支持简体中文、繁体中文、日文、标点及 Unicode 字符。",
+		featureOneTitle: "多语言覆盖",
+		featureOneCopy: "一款字体支持中文、日文、拉丁字母、波兰语字母、标点与符号。",
 		featureTwoTitle: "游戏感字形",
 		featureTwoCopy: "字体含有拉丁字形与 DOORS Emoji 套装，延续游戏中的视觉感受。",
 		featureThreeTitle: "自由使用",

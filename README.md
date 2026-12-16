@@ -1,8 +1,8 @@
 <div align="center">
 
-# ZhongWeiYuanFang CJK SC/TC/JP
+# ZhongWeiYuanFang
 
-**An open-source CJK font maintained by DOORS Chinese Wiki**
+**An open-source multilingual font maintained by DOORS Chinese Wiki**
 
 **English** | [简体中文](README_zh-CN.md)
 
@@ -14,7 +14,7 @@
 
 <br>
 
-<img src="assets/specimen.png" alt="ZhongWeiYuanFang CJK SC/TC/JP Specimen" width="100%" />
+<img src="assets/specimen.png" alt="ZhongWeiYuanFang multilingual font specimen" width="100%" />
 
 </div>
 
@@ -22,16 +22,16 @@
 
 ## Overview
 
-**ZhongWeiYuanFang CJK SC/TC/JP（中维圆方 CJK SC/TC/JP）** is an open-source font maintained by [DOORS Chinese Wiki](https://github.com/DOORS-Chinese-Wiki). It is derived from Source Han Sans / Noto Sans CJK and merges the Latin glyphs and custom emojis from **DARKOVARD**'s `DOORS (Revamped)`. It can be used freely for wikis, subtitles, posters, game mods, and personal or commercial design projects.
+**ZhongWeiYuanFang（中维圆方）** is an open-source multilingual font maintained by [DOORS Chinese Wiki](https://github.com/DOORS-Chinese-Wiki). It combines Chinese and Japanese character sets with Latin glyphs, Polish diacritics, symbols, and custom emojis from **DARKOVARD**'s `DOORS (Revamped)`. It can be used for wikis, subtitles, posters, game mods, and personal or commercial design projects.
 
 ## Language Coverage
 
-Covers **33,763** Unicode characters (plus OpenType ligatures), supporting Simplified Chinese, Traditional Chinese, Japanese, and Polish:
+Covers **33,763** Unicode characters (plus OpenType ligatures), with the following language and symbol coverage:
 
 | Language / Script | Status | Coverage |
 | :--- | :---: | :--- |
-| **SC (Simplified Chinese)** | ✅ | CJK Unified Ideographs (20,992) + Ext-A (6,592) + Ext-B+ (2,369) + Chinese punctuation |
-| **TC (Traditional Chinese)** | ✅ | Common and extended Big5 / CJK Traditional Chinese characters |
+| **SC (Simplified Chinese)** | ✅ | Unified ideographs (20,992) + Ext-A (6,592) + Ext-B+ (2,369) + Chinese punctuation |
+| **TC (Traditional Chinese)** | ✅ | Common and extended Big5 Traditional Chinese characters |
 | **JP (Japanese)** | ✅ | Hiragana, Katakana, and common Japanese Kanji |
 | **PL (Polish)** | ✅ | Full Polish diacritics (`Ą/ą`, `Ć/ć`, `Ę/ę`, `Ł/ł`, `Ń/ń`, `Ó/ó`, `Ś/ś`, `Ź/ź`, `Ż/ż`) styled to match the DOORS Latin glyphs |
 | **KO_KR (Korean)** | 🕒 | Hangul is not included yet; **please open an Issue if you need it—we will build it on demand** |
@@ -41,12 +41,12 @@ Covers **33,763** Unicode characters (plus OpenType ligatures), supporting Simpl
 
 Download the latest release from [GitHub Releases](https://github.com/doorswiki/font/releases/latest) or grab any format directly from [`fonts/`](fonts/):
 
-- **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
-- **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
-- **[`ZhongWeiYuanFangCJK-Regular.woff2`](fonts/ZhongWeiYuanFangCJK-Regular.woff2)** — Web-optimized WOFF2; smallest file size for websites and web apps
+- **[`ZhongWeiYuanFang-Regular.ttf`](fonts/ZhongWeiYuanFang-Regular.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
+- **[`ZhongWeiYuanFang-Regular.otf`](fonts/ZhongWeiYuanFang-Regular.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
+- **[`ZhongWeiYuanFang-Regular.woff2`](fonts/ZhongWeiYuanFang-Regular.woff2)** — Web-optimized WOFF2; smallest file size for websites and web apps
 
 > [!TIP]
-> Install either `.ttf` or `.otf`—not both—to avoid duplicate font name conflicts. Once installed, look for **ZhongWeiYuanFang CJK SC/TC/JP** (or **中维圆方 CJK SC/TC/JP**) in your font picker. The `.woff2` file is not installed system-wide; load it in a web page with `@font-face` instead.
+> Install either `.ttf` or `.otf`—not both—to avoid duplicate font name conflicts. Once installed, look for **ZhongWeiYuanFang** (or **中维圆方**) in your font picker. The `.woff2` file is not installed system-wide; load it in a web page with `@font-face` instead.
 
 ### Install WOFF2 as a Web Font
 
@@ -55,7 +55,7 @@ Browsers load the WOFF2 file through CSS `@font-face` rather than the system fon
 ```css
 @font-face {
   font-family: "doorsfont";
-  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFang-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -71,11 +71,11 @@ body {
 ```
 
 > [!NOTE]
-> If you host the file yourself, point `src` at your own copy, e.g. `url("/fonts/ZhongWeiYuanFangCJK-Regular.woff2")`. Keep the `format("woff2")` hint and `font-display: swap` so text stays visible while the font loads.
+> If you host the file yourself, point `src` at your own copy, e.g. `url("/fonts/ZhongWeiYuanFang-Regular.woff2")`. Keep the `format("woff2")` hint and `font-display: swap` so text stays visible while the font loads.
 
 ## Build from Source
 
-The generator script [`src/doors_font_maker.py`](src/doors_font_maker.py) is included if you want to rebuild or customize the font locally:
+The generator script [`src/doors_font_maker.py`](src/doors_font_maker.py) transforms the CJK base glyphs. The distributed font also includes manually maintained Latin, Polish, and emoji glyphs; rebuilding with this script alone does not reproduce the complete release files. Keep those additions when preparing a full build.
 
 ```bash
 pip install -r requirements.txt
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 python3 src/doors_font_maker.py \
   SourceHanSansSC-Heavy.otf \
   output/ZhongWeiYuanFang.ttf \
-  --name "中维圆方 CJK SC/TC/JP" \
+  --name "中维圆方" \
   --merge-latin "DOORS (Revamped).otf"
 ```
 
@@ -106,9 +106,9 @@ font/
 ├── assets/
 │   └── specimen.png                      # Font specimen preview
 ├── fonts/
-│   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType font
-│   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF font
-│   └── ZhongWeiYuanFangCJK-Regular.woff2 # WOFF2 web font
+│   ├── ZhongWeiYuanFang-Regular.ttf   # TrueType font
+│   ├── ZhongWeiYuanFang-Regular.otf   # OpenType CFF font
+│   └── ZhongWeiYuanFang-Regular.woff2 # WOFF2 web font
 ├── src/
 │   └── doors_font_maker.py               # Font generation script
 ├── OFL.txt                               # SIL Open Font License 1.1
@@ -122,5 +122,6 @@ font/
 ## License & Credits
 
 - **License**: Released under the **[SIL Open Font License 1.1](OFL.txt)**. Free for personal, wiki, video, game mod, and commercial use, as well as modification and redistribution (keep `OFL.txt` and copyright notices intact; font files may not be sold by themselves).
-- **CJK Base**: Derived from [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans) by Adobe / Google (SIL OFL 1.1).
-- **ZhongWeiYuanFang CJK SC/TC/JP（中维圆方 CJK SC/TC/JP）** is an independent open-source CJK font maintained by [DOORS Chinese Wiki](https://zh.doorsgame.wiki). It is built on **Source Han Sans / Noto Sans CJK** as its base typeface and merges the Latin glyphs and custom emojis from **DARKOVARD**'s `DOORS (Revamped)` (SIL OFL 1.1, with permission) for visual consistency—it is not a direct modification or multilingual fork of `DOORS (Revamped)`.
+- **CJK base glyphs**: Derived from [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans) by Adobe / Google (SIL OFL 1.1).
+- **Latin and emoji glyphs**: The font also incorporates glyphs from **DARKOVARD**'s `DOORS (Revamped)` (SIL OFL 1.1, with permission) for visual consistency.
+- **ZhongWeiYuanFang（中维圆方）** is an independent open-source multilingual font maintained by [DOORS Chinese Wiki](https://zh.doorsgame.wiki). It combines these sources into one font; it is not a direct modification or multilingual fork of `DOORS (Revamped)`.

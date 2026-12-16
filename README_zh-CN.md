@@ -1,8 +1,8 @@
 <div align="center">
 
-# 中维圆方 CJK SC/TC/JP
+# 中维圆方
 
-**由 DOORS 中文维基维护的开源字体**
+**由 DOORS 中文维基维护的开源多语言字体**
 
 [English](README.md) | **简体中文**
 
@@ -14,7 +14,7 @@
 
 <br>
 
-<img src="assets/specimen.png" alt="中维圆方 CJK SC/TC/JP 效果样张" width="100%" />
+<img src="assets/specimen.png" alt="中维圆方多语言字体效果样张" width="100%" />
 
 </div>
 
@@ -22,16 +22,16 @@
 
 ## 简介
 
-**中维圆方（ZhongWeiYuanFang CJK SC/TC/JP）** 是由 [DOORS 中文维基](https://github.com/DOORS-Chinese-Wiki) 维护的开源字体，基于思源黑体（Source Han Sans / Noto Sans CJK）制作，并合入了 **DARKOVARD** 的 `DOORS (Revamped)` 英文与自定义 Emoji。可用于维基、字幕、海报、游戏模组及各类个人或商业设计项目。
+**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://github.com/DOORS-Chinese-Wiki) 维护的开源多语言字体，包含中文、日文、拉丁字母、波兰语变音字母、符号及自定义 Emoji 字形。字体以思源黑体（Source Han Sans / Noto Sans CJK）为 CJK 底字，并合入了 **DARKOVARD** 的 `DOORS (Revamped)` 拉丁字形与 Emoji，可用于维基、字幕、海报、游戏模组及各类个人或商业设计项目。
 
 ## 支持范围
 
-共收录 **33,763** 个 Unicode 字符（含 OpenType 连字字形），支持简中、繁中、日文与波兰语：
+共收录 **33,763** 个 Unicode 字符（另含 OpenType 连字字形），覆盖以下语言与符号：
 
 | 语种 | 状态 | 收录内容 |
 | :--- | :---: | :--- |
-| **SC 简体中文** | ✅ | CJK 基本区（20,992）+ 扩展 A（6,592）+ 扩展 B+（2,369）+ 中文标点 |
-| **TC 繁体中文** | ✅ | Big5 / CJK 常用与生僻繁体字 |
+| **SC 简体中文** | ✅ | 统一表意文字基本区（20,992）+ 扩展 A（6,592）+ 扩展 B+（2,369）+ 中文标点 |
+| **TC 繁体中文** | ✅ | Big5 常用与扩展繁体字 |
 | **JP 日文** | ✅ | 平假名、片假名与常用日文汉字 |
 | **PL 波兰语** | ✅ | 完整 18 个波兰语变音字母（`Ą/ą`、`Ć/ć`、`Ę/ę`、`Ł/ł`、`Ń/ń`、`Ó/ó`、`Ś/ś`、`Ź/ź`、`Ż/ż`），基于原版 DOORS 拉丁风格制作 |
 | **KO_KR 韩文** | 🕒 | 暂未收录韩文谚文，**如有需要请开 Issue，有人用我们再做** |
@@ -41,12 +41,12 @@
 
 前往 [GitHub Releases](https://github.com/doorswiki/font/releases/latest) 下载最新版本，或在 [`fonts/`](fonts/) 目录中任选一种格式直接获取：
 
-- **[`ZhongWeiYuanFangCJK-Regular.ttf`](fonts/ZhongWeiYuanFangCJK-Regular.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
-- **[`ZhongWeiYuanFangCJK-Regular.otf`](fonts/ZhongWeiYuanFangCJK-Regular.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
-- **[`ZhongWeiYuanFangCJK-Regular.woff2`](fonts/ZhongWeiYuanFangCJK-Regular.woff2)** — 网页专用 WOFF2 格式，体积最小，适合网站与 Web 应用
+- **[`ZhongWeiYuanFang-Regular.ttf`](fonts/ZhongWeiYuanFang-Regular.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
+- **[`ZhongWeiYuanFang-Regular.otf`](fonts/ZhongWeiYuanFang-Regular.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
+- **[`ZhongWeiYuanFang-Regular.woff2`](fonts/ZhongWeiYuanFang-Regular.woff2)** — 网页专用 WOFF2 格式，体积最小，适合网站与 Web 应用
 
 > [!TIP]
-> `.ttf` 与 `.otf` 二选一安装即可，避免软件内出现重名冲突。安装后在字体列表中搜索 **「中维圆方 CJK SC/TC/JP」**。`.woff2` 不会安装到系统中，请通过网页的 `@font-face` 加载。
+> `.ttf` 与 `.otf` 二选一安装即可，避免软件内出现重名冲突。安装后在字体列表中搜索 **「中维圆方」** 或 **ZhongWeiYuanFang**。`.woff2` 不会安装到系统中，请通过网页的 `@font-face` 加载。
 
 ### 以 @font-face 方式安装 WOFF2 网页字体
 
@@ -55,7 +55,7 @@
 ```css
 @font-face {
   font-family: "doorsfont";
-  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFangCJK-Regular.woff2") format("woff2");
+  src: url("https://cdn.jsdelivr.net/gh/doorswiki/font@main/fonts/ZhongWeiYuanFang-Regular.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -71,11 +71,11 @@ body {
 ```
 
 > [!NOTE]
-> 若自行托管字体文件，可将 `src` 指向自己的副本，例如 `url("/fonts/ZhongWeiYuanFangCJK-Regular.woff2")`。建议保留 `format("woff2")` 提示与 `font-display: swap`，让文字在字体加载期间保持可见。
+> 若自行托管字体文件，可将 `src` 指向自己的副本，例如 `url("/fonts/ZhongWeiYuanFang-Regular.woff2")`。建议保留 `format("woff2")` 提示与 `font-display: swap`，让文字在字体加载期间保持可见。
 
 ## 从源码生成
 
-仓库提供了生成脚本 [`src/doors_font_maker.py`](src/doors_font_maker.py)，可在本地自行重新构建或二次修改：
+仓库提供了生成脚本 [`src/doors_font_maker.py`](src/doors_font_maker.py)，用于转换 CJK 底字。发布字体还包含手工维护的拉丁字母、波兰语字母和 Emoji；仅运行此脚本不会生成与发行版完整相同的字体，完整构建时需要保留这些额外字形：
 
 ```bash
 pip install -r requirements.txt
@@ -83,7 +83,7 @@ pip install -r requirements.txt
 python3 src/doors_font_maker.py \
   SourceHanSansSC-Heavy.otf \
   output/ZhongWeiYuanFang.ttf \
-  --name "中维圆方 CJK SC/TC/JP" \
+  --name "中维圆方" \
   --merge-latin "DOORS (Revamped).otf"
 ```
 
@@ -106,9 +106,9 @@ font/
 ├── assets/
 │   └── specimen.png                      # 效果样张
 ├── fonts/
-│   ├── ZhongWeiYuanFangCJK-Regular.ttf   # TrueType 成品
-│   ├── ZhongWeiYuanFangCJK-Regular.otf   # OpenType CFF 成品
-│   └── ZhongWeiYuanFangCJK-Regular.woff2 # WOFF2 网页字体
+│   ├── ZhongWeiYuanFang-Regular.ttf   # TrueType 成品
+│   ├── ZhongWeiYuanFang-Regular.otf   # OpenType CFF 成品
+│   └── ZhongWeiYuanFang-Regular.woff2 # WOFF2 网页字体
 ├── src/
 │   └── doors_font_maker.py               # 字体生成脚本
 ├── OFL.txt                               # SIL OFL 1.1 协议
@@ -123,4 +123,5 @@ font/
 
 - **开源协议**：本字体依据 **[SIL Open Font License 1.1](OFL.txt)** 开源。个人、维基、视频、游戏模组和商用设计均可免费使用，也可自由修改与分发（需保留 `OFL.txt` 与原版权声明，不得单独售卖字体文件本身）。
 - **CJK 底字**：衍生自 Adobe / Google 开源的 [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans)（SIL OFL 1.1）。
-- **独立性说明与英文/Emoji 来源**：**中维圆方 CJK SC/TC/JP（ZhongWeiYuanFang CJK SC/TC/JP）** 是由 [DOORS 中文维基](https://zh.doorsgame.wiki) 维护的独立开源 CJK 字体，以 **Source Han Sans / Noto Sans CJK** 为底字，并合入了 **DARKOVARD** 制作的 `DOORS (Revamped)`（SIL OFL 1.1，已获原作者授权）拉丁字形与自定义 Emoji 以保持视觉一致，并非 `DOORS (Revamped)` 的直接修改版或多语言分支。
+- **拉丁字母与 Emoji**：合入了 **DARKOVARD** 制作的 `DOORS (Revamped)`（SIL OFL 1.1，已获原作者授权）中的部分字形，以保持视觉一致。
+- **字体说明**：**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://zh.doorsgame.wiki) 维护的独立开源多语言字体，整合了以上字形来源，并非 `DOORS (Revamped)` 的直接修改版或多语言分支。
