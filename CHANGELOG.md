@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.0.6](https://github.com/doorswiki/font/compare/v1.0.5...v1.0.6) (2026-12-16)
+
+
+### Features
+
+* **font:** dropped CJK ([16d661c](https://github.com/doorswiki/font/commit/16d661c4f5237a2efbfaf0f713c20cca777744e4))
+* **font:** dropped CJK ([c140a05](https://github.com/doorswiki/font/commit/c140a0513a432673a61a1dbb7916f3fe14da1a42))
+
+
+### Miscellaneous Chores
+
+* **release:** set next version to 1.0.6 ([d821d41](https://github.com/doorswiki/font/commit/d821d417b5c2fbfe39067fb966874cc54a44cac7))
+
 ## [1.0.5](https://github.com/doorswiki/font/compare/v1.0.4...v1.0.5) (2026-12-15)
 
 
