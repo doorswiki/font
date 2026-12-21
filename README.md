@@ -7,8 +7,8 @@
 **English** | [简体中文](README_zh-CN.md)
 
 [![License](https://img.shields.io/badge/License-SIL%20OFL%201.1-B96C00?style=flat-square)](OFL.txt)
-[![Characters](https://img.shields.io/badge/Unicode-33%2C763%20chars-2F1B15?style=flat-square)](#language-coverage)
-[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20PL-5C3A21?style=flat-square)](#language-coverage)
+[![Characters](https://img.shields.io/badge/Unicode-44%2C935%20chars-2F1B15?style=flat-square)](#language-coverage)
+[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20KO%20%7C%20PL-5C3A21?style=flat-square)](#language-coverage)
 
 [Download](#download--install) · [Language Coverage](#language-coverage) · [Build from Source](#build-from-source) · [License & Credits](#license--credits)
 
@@ -22,19 +22,19 @@
 
 ## Overview
 
-**ZhongWeiYuanFang（中维圆方）** is an open-source multilingual font maintained by [DOORS Chinese Wiki](https://github.com/DOORS-Chinese-Wiki). It combines Chinese and Japanese character sets with Latin glyphs, Polish diacritics, symbols, and custom emojis from **DARKOVARD**'s `DOORS (Revamped)`. It can be used for wikis, subtitles, posters, game mods, and personal or commercial design projects.
+**ZhongWeiYuanFang（中维圆方）** is an open-source multilingual font maintained by [DOORS Chinese Wiki](https://github.com/DOORS-Chinese-Wiki). It supports Chinese, Japanese, and Korean, along with Latin letters, Polish diacritics, symbols, and custom emojis from **DARKOVARD**'s `DOORS (Revamped)`. It can be used for wikis, subtitles, posters, game mods, and personal or commercial design projects.
 
 ## Language Coverage
 
-Covers **33,763** Unicode characters (plus OpenType ligatures), with the following language and symbol coverage:
+Covers **44,935** Unicode characters (plus OpenType ligatures), with the following language and symbol coverage:
 
 | Language / Script | Status | Coverage |
 | :--- | :---: | :--- |
 | **SC (Simplified Chinese)** | ✅ | Unified ideographs (20,992) + Ext-A (6,592) + Ext-B+ (2,369) + Chinese punctuation |
 | **TC (Traditional Chinese)** | ✅ | Common and extended Big5 Traditional Chinese characters |
 | **JP (Japanese)** | ✅ | Hiragana, Katakana, and common Japanese Kanji |
+| **KO (Korean · 한국어)** | ✅ | All 11,172 modern Hangul syllables (`U+AC00`–`U+D7A3`), including the 2,350 syllables in KS X 1001 |
 | **PL (Polish)** | ✅ | Full Polish diacritics (`Ą/ą`, `Ć/ć`, `Ę/ę`, `Ł/ł`, `Ń/ń`, `Ó/ó`, `Ś/ś`, `Ź/ź`, `Ż/ż`) styled to match the DOORS Latin glyphs |
-| **KO_KR (Korean)** | 🕒 | Hangul is not included yet; **please open an Issue if you need it—we will build it on demand** |
 | **Latin & Emoji** | ✅ | Latin letters, digits, symbols, 65 custom DOORS emojis (`🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`, etc.), plus DOORS Wiki icons (`🇨🇳` for Chinese Wiki via OpenType ligature, `🔤` for English Wiki) |
 
 ## Download & Install
@@ -75,7 +75,7 @@ body {
 
 ## Build from Source
 
-The generator script [`src/doors_font_maker.py`](src/doors_font_maker.py) transforms the CJK base glyphs. The distributed font also includes manually maintained Latin, Polish, and emoji glyphs; rebuilding with this script alone does not reproduce the complete release files. Keep those additions when preparing a full build.
+The generator script [`src/doors_font_maker.py`](src/doors_font_maker.py) transforms the CJK base glyphs. The distributed fonts also include separately generated Hangul syllables and manually maintained Latin, Polish, and emoji glyphs. The script alone does not reproduce the full release.
 
 ```bash
 pip install -r requirements.txt
@@ -122,6 +122,6 @@ font/
 ## License & Credits
 
 - **License**: Released under the **[SIL Open Font License 1.1](OFL.txt)**. Free for personal, wiki, video, game mod, and commercial use, as well as modification and redistribution (keep `OFL.txt` and copyright notices intact; font files may not be sold by themselves).
-- **CJK base glyphs**: Derived from [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans) by Adobe / Google (SIL OFL 1.1).
+- **CJK base glyphs**: Derived from [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans) by Adobe / Google (SIL OFL 1.1). The Hangul syllables are adapted from Source Han Sans KR (Copyright 2014–2025 Adobe).
 - **Latin and emoji glyphs**: The font also incorporates glyphs from **DARKOVARD**'s `DOORS (Revamped)` (SIL OFL 1.1, with permission) for visual consistency.
 - **ZhongWeiYuanFang（中维圆方）** is an independent open-source multilingual font maintained by [DOORS Chinese Wiki](https://zh.doorsgame.wiki). It combines these sources into one font; it is not a direct modification or multilingual fork of `DOORS (Revamped)`.

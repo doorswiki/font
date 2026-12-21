@@ -7,8 +7,8 @@
 [English](README.md) | **简体中文**
 
 [![License](https://img.shields.io/badge/License-SIL%20OFL%201.1-B96C00?style=flat-square)](OFL.txt)
-[![Characters](https://img.shields.io/badge/Unicode-33%2C763%20chars-2F1B15?style=flat-square)](#支持范围)
-[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20PL-5C3A21?style=flat-square)](#支持范围)
+[![Characters](https://img.shields.io/badge/Unicode-44%2C935%20chars-2F1B15?style=flat-square)](#支持范围)
+[![Languages](https://img.shields.io/badge/Languages-SC%20%7C%20TC%20%7C%20JP%20%7C%20KO%20%7C%20PL-5C3A21?style=flat-square)](#支持范围)
 
 [下载字体](#下载与安装) · [支持范围](#支持范围) · [从源码生成](#从源码生成) · [协议与致谢](#协议与致谢)
 
@@ -22,19 +22,19 @@
 
 ## 简介
 
-**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://github.com/DOORS-Chinese-Wiki) 维护的开源多语言字体，包含中文、日文、拉丁字母、波兰语变音字母、符号及自定义 Emoji 字形。字体以思源黑体（Source Han Sans / Noto Sans CJK）为 CJK 底字，并合入了 **DARKOVARD** 的 `DOORS (Revamped)` 拉丁字形与 Emoji，可用于维基、字幕、海报、游戏模组及各类个人或商业设计项目。
+**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://github.com/DOORS-Chinese-Wiki) 维护的开源多语言字体，包含中文、日文、韩文、拉丁字母、波兰语变音字母、符号及自定义 Emoji 字形。字体以思源黑体（Source Han Sans / Noto Sans CJK）为 CJK 底字，并合入了 **DARKOVARD** 的 `DOORS (Revamped)` 拉丁字形与 Emoji，可用于维基、字幕、海报、游戏模组及各类个人或商业设计项目。
 
 ## 支持范围
 
-共收录 **33,763** 个 Unicode 字符（另含 OpenType 连字字形），覆盖以下语言与符号：
+共收录 **44,935** 个 Unicode 字符（另含 OpenType 连字字形），覆盖以下语言与符号：
 
 | 语种 | 状态 | 收录内容 |
 | :--- | :---: | :--- |
 | **SC 简体中文** | ✅ | 统一表意文字基本区（20,992）+ 扩展 A（6,592）+ 扩展 B+（2,369）+ 中文标点 |
 | **TC 繁体中文** | ✅ | Big5 常用与扩展繁体字 |
 | **JP 日文** | ✅ | 平假名、片假名与常用日文汉字 |
+| **KO 韩文（한국어）** | ✅ | 全部 11,172 个现代韩文音节（`U+AC00`–`U+D7A3`），包含 KS X 1001 收录的 2,350 个常用音节 |
 | **PL 波兰语** | ✅ | 完整 18 个波兰语变音字母（`Ą/ą`、`Ć/ć`、`Ę/ę`、`Ł/ł`、`Ń/ń`、`Ó/ó`、`Ś/ś`、`Ź/ź`、`Ż/ż`），基于原版 DOORS 拉丁风格制作 |
-| **KO_KR 韩文** | 🕒 | 暂未收录韩文谚文，**如有需要请开 Issue，有人用我们再做** |
 | **Latin & Emoji** | ✅ | 英文、数字、符号、65 个 DOORS 自定义 Emoji（如 `🚪` `👁` `💀` `🔦` `🔒` `🛗` `🪙` `🪷`），以及 DOORS Wiki 中/英文站图标（`🇨🇳` 通过 OpenType 连字显示中文站图标，`🔤` 显示英文站图标） |
 
 ## 下载与安装
@@ -75,7 +75,7 @@ body {
 
 ## 从源码生成
 
-仓库提供了生成脚本 [`src/doors_font_maker.py`](src/doors_font_maker.py)，用于转换 CJK 底字。发布字体还包含手工维护的拉丁字母、波兰语字母和 Emoji；仅运行此脚本不会生成与发行版完整相同的字体，完整构建时需要保留这些额外字形：
+仓库提供了生成脚本 [`src/doors_font_maker.py`](src/doors_font_maker.py)，用于转换 CJK 底字。发行版还包含单独生成的韩文音节，以及手工维护的拉丁字母、波兰语字母和 Emoji。仅运行此脚本无法生成完整的发行版字体。
 
 ```bash
 pip install -r requirements.txt
@@ -122,6 +122,6 @@ font/
 ## 协议与致谢
 
 - **开源协议**：本字体依据 **[SIL Open Font License 1.1](OFL.txt)** 开源。个人、维基、视频、游戏模组和商用设计均可免费使用，也可自由修改与分发（需保留 `OFL.txt` 与原版权声明，不得单独售卖字体文件本身）。
-- **CJK 底字**：衍生自 Adobe / Google 开源的 [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans)（SIL OFL 1.1）。
+- **CJK 底字**：衍生自 Adobe / Google 开源的 [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans)（SIL OFL 1.1）。韩文音节改自思源黑体韩文版（Source Han Sans KR，Copyright 2014–2025 Adobe）。
 - **拉丁字母与 Emoji**：合入了 **DARKOVARD** 制作的 `DOORS (Revamped)`（SIL OFL 1.1，已获原作者授权）中的部分字形，以保持视觉一致。
 - **字体说明**：**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://zh.doorsgame.wiki) 维护的独立开源多语言字体，整合了以上字形来源，并非 `DOORS (Revamped)` 的直接修改版或多语言分支。
