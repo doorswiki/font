@@ -122,6 +122,7 @@ font/
 ## License & Credits
 
 - **License**: Released under the **[SIL Open Font License 1.1](OFL.txt)**. Free for personal, wiki, video, game mod, and commercial use, as well as modification and redistribution (keep `OFL.txt` and copyright notices intact; font files may not be sold by themselves).
+- **Website Content**: The website source and content in this repository (HTML, CSS, JavaScript, text, and images) is licensed under **[CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt)**. The font files are not covered by this license and remain under the SIL OFL 1.1.
 - **CJK base glyphs**: Derived from [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans) by Adobe / Google (SIL OFL 1.1). The Hangul syllables are adapted from Source Han Sans KR (Copyright 2014–2025 Adobe).
 - **Latin and emoji glyphs**: The font also incorporates glyphs from **DARKOVARD**'s `DOORS (Revamped)` (SIL OFL 1.1, with permission) for visual consistency.
 - **ZhongWeiYuanFang（中维圆方）** is an independent open-source multilingual font maintained by [DOORS Chinese Wiki](https://zh.doorsgame.wiki). It combines these sources into one font; it is not a direct modification or multilingual fork of `DOORS (Revamped)`.

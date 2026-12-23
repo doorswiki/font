@@ -122,6 +122,7 @@ font/
 ## 协议与致谢
 
 - **开源协议**：本字体依据 **[SIL Open Font License 1.1](OFL.txt)** 开源。个人、维基、视频、游戏模组和商用设计均可免费使用，也可自由修改与分发（需保留 `OFL.txt` 与原版权声明，不得单独售卖字体文件本身）。
+- **网站内容**：本仓库中的网站源码与内容（HTML、CSS、JavaScript、文案及图片）采用 **[CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt)** 协议授权；字体文件不在此协议范围内，仍采用 SIL OFL 1.1 协议。
 - **CJK 底字**：衍生自 Adobe / Google 开源的 [Source Han Sans / Noto Sans CJK](https://github.com/adobe-fonts/source-han-sans)（SIL OFL 1.1）。韩文音节改自思源黑体韩文版（Source Han Sans KR，Copyright 2014–2025 Adobe）。
 - **拉丁字母与 Emoji**：合入了 **DARKOVARD** 制作的 `DOORS (Revamped)`（SIL OFL 1.1，已获原作者授权）中的部分字形，以保持视觉一致。
 - **字体说明**：**中维圆方（ZhongWeiYuanFang）** 是由 [DOORS 中文维基](https://zh.doorsgame.wiki) 维护的独立开源多语言字体，整合了以上字形来源，并非 `DOORS (Revamped)` 的直接修改版或多语言分支。

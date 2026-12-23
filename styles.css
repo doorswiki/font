@@ -1,3 +1,4 @@
+/* Website content licensed under CC BY-SA 4.0; see LICENSE-CC-BY-SA-4.0.txt. Font files remain under SIL OFL 1.1; see OFL.txt. */
 @font-face {
 	font-family: "ZhongWeiYuanFang";
 	src: url("fonts/ZhongWeiYuanFang-Regular.woff2") format("woff2");
@@ -998,6 +999,13 @@ h1 {
 			opacity: .45;
 			transition: opacity .2s ease;
 		}
+	}
+
+	.footer-license {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem;
 	}
 }
 
