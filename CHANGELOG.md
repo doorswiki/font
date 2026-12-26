@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.7](https://github.com/doorswiki/font/compare/v1.0.6...v1.0.7) (2026-12-26)
+
+
+### Features
+
+* add Mono and integrate DOORS icons into the full font families ([fa5ff87](https://github.com/doorswiki/font/commit/fa5ff878113849e50d48069055cb1a75f87e1d93))
+
 ## [1.0.6](https://github.com/doorswiki/font/compare/v1.0.5...v1.0.6) (2026-12-21)
 
 
