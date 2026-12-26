@@ -37,16 +37,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          find fonts -maxdepth 1 -type f \( -name '*.ttf' -o -name '*.otf' -o -name '*.woff2' \) -print -exec cp {} dist/ \;
-          test "$(find dist -maxdepth 1 -type f | wc -l)" -gt 0
+          for family in ZhongWeiYuanFang ZhongWeiYuanFangMono; do
+            for ext in ttf otf woff2; do
+              cp "fonts/$family-Regular.$ext" dist/
+            done
+          done
 
       - name: Validate font files
         run: |
           python -m pip install --disable-pip-version-check 'fonttools[woff]'
-          python -m fontTools.ttx -l dist/*
+          python src/check_full.py dist
 
       - name: Attach font files to the release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
-        run: gh release upload "$RELEASE_TAG" dist/*.ttf dist/*.otf dist/*.woff2 --clobber
+        run: gh release upload "$RELEASE_TAG" dist/ZhongWeiYuanFang{,Mono}-Regular.{ttf,otf,woff2} --clobber

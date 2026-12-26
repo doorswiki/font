@@ -26,7 +26,7 @@
 
 ## 支持范围
 
-共收录 **44,935** 个 Unicode 字符（另含 OpenType 连字字形），覆盖以下语言与符号：
+共收录 **44,951** 个 Unicode 字符（另含 OpenType 连字字形），覆盖以下语言与符号：
 
 | 语种 | 状态 | 收录内容 |
 | :--- | :---: | :--- |
@@ -44,6 +44,9 @@
 - **[`ZhongWeiYuanFang-Regular.ttf`](fonts/ZhongWeiYuanFang-Regular.ttf)** — 兼容性最广，适合 Windows / Office / 剪映 / 游戏引擎
 - **[`ZhongWeiYuanFang-Regular.otf`](fonts/ZhongWeiYuanFang-Regular.otf)** — 体积更小，适合 Adobe / Affinity 等排版与设计软件
 - **[`ZhongWeiYuanFang-Regular.woff2`](fonts/ZhongWeiYuanFang-Regular.woff2)** — 网页专用 WOFF2 格式，体积最小，适合网站与 Web 应用
+- **ZhongWeiYuanFang Mono** — [TTF](fonts/ZhongWeiYuanFangMono-Regular.ttf) · [OTF](fonts/ZhongWeiYuanFangMono-Regular.otf) · [WOFF2](fonts/ZhongWeiYuanFangMono-Regular.woff2)
+
+常规版和等宽版均内置 [18 个图标](src/icons/mapping.json)，无需另装图标字体。Mono 的英文和数字占一格，汉字和图标占两格。为保持对齐，Mono 关闭了字偶距和连字。
 
 > [!TIP]
 > `.ttf` 与 `.otf` 二选一安装即可，避免软件内出现重名冲突。安装后在字体列表中搜索 **「中维圆方」** 或 **ZhongWeiYuanFang**。`.woff2` 不会安装到系统中，请通过网页的 `@font-face` 加载。
@@ -108,6 +111,7 @@ font/
 ├── fonts/
 │   ├── ZhongWeiYuanFang-Regular.ttf   # TrueType 成品
 │   ├── ZhongWeiYuanFang-Regular.otf   # OpenType CFF 成品
+│   ├── ZhongWeiYuanFangMono-Regular.{ttf,otf,woff2}
 │   └── ZhongWeiYuanFang-Regular.woff2 # WOFF2 网页字体
 ├── src/
 │   └── doors_font_maker.py               # 字体生成脚本

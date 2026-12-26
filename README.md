@@ -26,7 +26,7 @@
 
 ## Language Coverage
 
-Covers **44,935** Unicode characters (plus OpenType ligatures), with the following language and symbol coverage:
+Covers **44,951** Unicode characters (plus OpenType ligatures), with the following language and symbol coverage:
 
 | Language / Script | Status | Coverage |
 | :--- | :---: | :--- |
@@ -44,6 +44,9 @@ Download the latest release from [GitHub Releases](https://github.com/doorswiki/
 - **[`ZhongWeiYuanFang-Regular.ttf`](fonts/ZhongWeiYuanFang-Regular.ttf)** — Widest compatibility; recommended for Windows, Office, video editors, and game engines
 - **[`ZhongWeiYuanFang-Regular.otf`](fonts/ZhongWeiYuanFang-Regular.otf)** — Smaller file size; works well in Adobe, Affinity, and desktop publishing tools
 - **[`ZhongWeiYuanFang-Regular.woff2`](fonts/ZhongWeiYuanFang-Regular.woff2)** — Web-optimized WOFF2; smallest file size for websites and web apps
+- **ZhongWeiYuanFang Mono** — [TTF](fonts/ZhongWeiYuanFangMono-Regular.ttf) · [OTF](fonts/ZhongWeiYuanFangMono-Regular.otf) · [WOFF2](fonts/ZhongWeiYuanFangMono-Regular.woff2)
+
+Both families include [18 icons](src/icons/mapping.json). Mono uses one cell for ASCII and two for Han characters and icons. Kerning and ligatures are disabled in Mono to preserve alignment.
 
 > [!TIP]
 > Install either `.ttf` or `.otf`—not both—to avoid duplicate font name conflicts. Once installed, look for **ZhongWeiYuanFang** (or **中维圆方**) in your font picker. The `.woff2` file is not installed system-wide; load it in a web page with `@font-face` instead.
@@ -108,6 +111,7 @@ font/
 ├── fonts/
 │   ├── ZhongWeiYuanFang-Regular.ttf   # TrueType font
 │   ├── ZhongWeiYuanFang-Regular.otf   # OpenType CFF font
+│   ├── ZhongWeiYuanFangMono-Regular.{ttf,otf,woff2}
 │   └── ZhongWeiYuanFang-Regular.woff2 # WOFF2 web font
 ├── src/
 │   └── doors_font_maker.py               # Font generation script

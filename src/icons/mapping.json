@@ -1,0 +1,254 @@
+[
+  {
+    "file": "Modifier monochrome icon.svg",
+    "codepoint": "U+1F4A0",
+    "emoji": "💠",
+    "label": "修饰符",
+    "glyph_name": "u1F4A0",
+    "advance": 920,
+    "bounds": [
+      50,
+      -108,
+      870,
+      701
+    ]
+  },
+  {
+    "file": "The Hotel icon.svg",
+    "codepoint": "U+1F3E8",
+    "emoji": "🏨",
+    "label": "The Hotel",
+    "glyph_name": "u1F3E8",
+    "advance": 908,
+    "bounds": [
+      50,
+      -113,
+      858,
+      707
+    ]
+  },
+  {
+    "file": "The Mines icon.svg",
+    "codepoint": "U+26CF",
+    "emoji": "⛏",
+    "label": "The Mines",
+    "glyph_name": "u26CF",
+    "advance": 882,
+    "bounds": [
+      50,
+      -113,
+      832,
+      707
+    ]
+  },
+  {
+    "file": "The Rooms icon.svg",
+    "codepoint": "U+1F3E2",
+    "emoji": "🏢",
+    "label": "The Rooms",
+    "glyph_name": "u1F3E2",
+    "advance": 611,
+    "bounds": [
+      50,
+      -113,
+      561,
+      707
+    ]
+  },
+  {
+    "file": "Stair icon.svg",
+    "codepoint": "U+1FA9C",
+    "emoji": "🪜",
+    "label": "楼梯/楼层",
+    "glyph_name": "u1FA9C",
+    "advance": 920,
+    "bounds": [
+      50,
+      -92,
+      870,
+      686
+    ]
+  },
+  {
+    "file": "Hiding icon.svg",
+    "codepoint": "U+1F5C4",
+    "emoji": "🗄",
+    "label": "躲藏/衣柜",
+    "glyph_name": "u1F5C4",
+    "advance": 662,
+    "bounds": [
+      50,
+      -113,
+      612,
+      707
+    ]
+  },
+  {
+    "file": "Items icon.svg",
+    "codepoint": "U+1F9F0",
+    "emoji": "🧰",
+    "label": "物品",
+    "glyph_name": "u1F9F0",
+    "advance": 834,
+    "bounds": [
+      50,
+      -113,
+      784,
+      707
+    ]
+  },
+  {
+    "file": "Enter icon.svg",
+    "codepoint": "U+23CE",
+    "emoji": "⏎",
+    "label": "进入/离开",
+    "glyph_name": "u23CE",
+    "advance": 920,
+    "bounds": [
+      50,
+      -113,
+      870,
+      707
+    ]
+  },
+  {
+    "file": "Trashcan icon.svg",
+    "codepoint": "U+1F5D1",
+    "emoji": "🗑",
+    "label": "已移除/废弃",
+    "glyph_name": "u1F5D1",
+    "advance": 866,
+    "bounds": [
+      50,
+      -113,
+      816,
+      707
+    ]
+  },
+  {
+    "file": "Bug icon.svg",
+    "codepoint": "U+1F41B",
+    "emoji": "🐛",
+    "label": "漏洞",
+    "glyph_name": "u1F41B",
+    "advance": 920,
+    "bounds": [
+      50,
+      -70,
+      870,
+      664
+    ]
+  },
+  {
+    "file": "Hourglass icon.svg",
+    "codepoint": "U+23F3",
+    "emoji": "⏳",
+    "label": "限时/回归",
+    "glyph_name": "u23F3",
+    "advance": 643,
+    "bounds": [
+      50,
+      -113,
+      593,
+      707
+    ]
+  },
+  {
+    "file": "Magnifier icon.svg",
+    "codepoint": "U+1F50D",
+    "emoji": "🔍",
+    "label": "历史/搜索",
+    "glyph_name": "u1F50D",
+    "advance": 920,
+    "bounds": [
+      50,
+      -110,
+      870,
+      703
+    ]
+  },
+  {
+    "file": "References icon.svg",
+    "codepoint": "U+1F4CB",
+    "emoji": "📋",
+    "label": "参考资料",
+    "glyph_name": "u1F4CB",
+    "advance": 772,
+    "bounds": [
+      50,
+      -113,
+      722,
+      707
+    ]
+  },
+  {
+    "file": "Events icon.svg",
+    "codepoint": "U+1F389",
+    "emoji": "🎉",
+    "label": "活动",
+    "glyph_name": "u1F389",
+    "advance": 762,
+    "bounds": [
+      50,
+      -113,
+      712,
+      707
+    ]
+  },
+  {
+    "file": "Clock icon.svg",
+    "codepoint": "U+1F552",
+    "emoji": "🕒",
+    "label": "计时/时间",
+    "glyph_name": "u1F552",
+    "advance": 920,
+    "bounds": [
+      50,
+      -110,
+      870,
+      703
+    ]
+  },
+  {
+    "file": "Upcoming icon.svg",
+    "codepoint": "U+1F5D3",
+    "emoji": "🗓",
+    "label": "即将推出",
+    "glyph_name": "u1F5D3",
+    "advance": 920,
+    "bounds": [
+      50,
+      -40,
+      870,
+      633
+    ]
+  },
+  {
+    "file": "Codes icon.svg",
+    "codepoint": "U+1F39F",
+    "emoji": "🎟",
+    "label": "兑换码",
+    "glyph_name": "u1F39F",
+    "advance": 920,
+    "bounds": [
+      50,
+      77,
+      870,
+      516
+    ]
+  },
+  {
+    "file": "Speed Boost icon.svg",
+    "codepoint": "U+23E9",
+    "emoji": "⏩",
+    "label": "加速",
+    "glyph_name": "u23E9",
+    "advance": 920,
+    "bounds": [
+      50,
+      -27,
+      870,
+      621
+    ]
+  }
+]
