@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.8](https://github.com/doorswiki/font/compare/v1.0.7...v1.0.8) (2026-12-28)
+
+
+### Bug Fixes
+
+* **site:** replace Cyrillic O lookalikes with Latin DOORS ([c1a5ac1](https://github.com/doorswiki/font/commit/c1a5ac1a7b624e214d2a3ef6f61fc26bac0f049d))
+
 ## [1.0.7](https://github.com/doorswiki/font/compare/v1.0.6...v1.0.7) (2026-12-26)
 
 
