@@ -175,30 +175,28 @@ button {
 }
 
 .hero {
-	padding: 4.5rem 0 6rem;
-
-	.features {
-		margin-top: 3.5rem;
-	}
+	padding: 3rem 0 2.5rem;
+	text-align: center;
 
 	.hero-copy {
-		max-width: 560px;
+		max-width: 720px;
+		margin: 0 auto;
 		margin-bottom: 0;
 		color: var(--tan);
-		font-size: 1.05rem;
+		font-size: 1rem;
 		line-height: 1.7;
 	}
 }
 
 .hero-specimen-container {
-	padding: 0 0 6rem;
+	padding: 0 0 4.5rem;
 
 	.hero-specimen {
 		display: block;
 		width: 100%;
 		max-width: 800px;
 		height: auto;
-		border-radius: 2rem;
+		border-radius: 1rem;
 		margin: auto;
 	}
 }
@@ -211,10 +209,10 @@ p {
 }
 
 h1 {
-	max-width: 760px;
+	max-width: none;
 	margin-bottom: 1.25rem;
 	font-family: var(--display);
-	font-size: clamp(3.4rem, 7.5vw, 6.4rem);
+	font-size: clamp(3rem, 6.5vw, 6.4rem);
 	font-weight: 700;
 	letter-spacing: -.04em;
 	line-height: .96;
@@ -286,28 +284,116 @@ h1 {
 	}
 }
 
-.features {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 2.25rem;
-}
+.language-section {
+	padding-top: 3.5rem;
+	padding-bottom: 4.5rem;
 
-.feature {
-	padding-top: 1.25rem;
-	border-top: var(--border);
-
-	h3 {
-		margin: 0 0 0.75rem;
-		font-family: var(--body);
-		font-size: 1.15rem;
-		font-weight: 700;
+	.section-head {
+		align-items: center;
+		margin-bottom: 2rem;
 	}
 
-	p {
-		margin-bottom: 0;
-		color: var(--tan);
-		font-size: .9rem;
-		line-height: 1.65;
+	.section-title {
+		font-size: clamp(2.4rem, 4.8vw, 4rem);
+	}
+}
+
+.language-face-tabs {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.4rem;
+	border: var(--border);
+	border-radius: 999px;
+	background: var(--ink);
+}
+
+.language-face-tab {
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--tan);
+	font-size: .76rem;
+	font-weight: 700;
+	line-height: 1;
+	padding: 0.65rem 0.9rem;
+	transition: background .2s ease, color .2s ease;
+
+	&.is-active {
+		background: var(--color-base);
+		color: var(--ink);
+	}
+}
+
+.language-specimens {
+	border-top: var(--border);
+}
+
+.language-specimen {
+	padding: 0.75rem 0 1rem;
+	border-bottom: var(--border);
+	overflow: hidden;
+}
+
+.language-label {
+	margin: 0 0 0.45rem;
+	color: var(--tan);
+	font-size: .68rem;
+	font-weight: 500;
+	letter-spacing: .03em;
+}
+
+.language-marquee {
+	overflow: hidden;
+}
+
+.language-track {
+	display: flex;
+	width: max-content;
+	animation: language-marquee-scroll 48s linear infinite;
+	will-change: transform;
+}
+
+.language-copy-group {
+	flex: none;
+	width: max-content;
+	padding-inline-end: clamp(2.5rem, 8vw, 8rem);
+}
+
+.language-copy {
+	width: max-content;
+	margin: 0;
+	font-family: var(--zwyf);
+	font-size: clamp(2.25rem, 6vw, 5rem);
+	font-weight: normal;
+	letter-spacing: -.035em;
+	line-height: 1.16;
+	white-space: nowrap;
+}
+
+.language-specimen-chinese .language-copy {
+	color: #168de8;
+}
+
+.language-specimen-japanese .language-copy {
+	color: #f30c61;
+}
+
+.language-specimen-polish .language-copy {
+	color: #f28a15;
+}
+
+.language-specimen-latin .language-copy {
+	color: #e27be0;
+}
+
+#languages[data-face="mono"] .language-copy {
+	font-family: "ZhongWeiYuanFang Mono", monospace;
+}
+
+@keyframes language-marquee-scroll {
+	to {
+		transform: translateX(-50%);
 	}
 }
 
@@ -1046,13 +1132,21 @@ h1 {
 		padding: 4.5rem 0;
 	}
 
-	.features {
-		grid-template-columns: 1fr;
-		gap: 1.5rem;
+	.hero-specimen-container {
+		padding-bottom: 3.5rem;
 	}
 
-	.hero .features {
-		margin-top: 2.5rem;
+	.language-section {
+		padding-top: 3rem;
+		padding-bottom: 3.5rem;
+	}
+
+	.language-section .section-head {
+		align-items: flex-start;
+	}
+
+	.language-copy {
+		font-size: clamp(2rem, 8vw, 3.5rem);
 	}
 
 	.symbols {
@@ -1114,5 +1208,27 @@ h1 {
 	.copy-tip {
 		transform: none;
 		transition: opacity .15s ease !important;
+	}
+
+	.language-track {
+		display: block;
+		width: 100%;
+		animation: none;
+		transform: none;
+	}
+
+	.language-copy-group {
+		width: 100%;
+		padding: 0;
+
+		&[aria-hidden="true"] {
+			display: none;
+		}
+	}
+
+	.language-copy {
+		width: 100%;
+		overflow-wrap: anywhere;
+		white-space: normal;
 	}
 }
