@@ -556,8 +556,8 @@ if ("CommandEvent" in window) {
 const copy = {
 	zh: {
 		skipToContent: "跳至主要内容",
-		heroTitle: "为 DOORS 玩家打造的字体",
-		heroCopy: "由 DOORS 中文维基开发，覆盖中文、日文、拉丁字母与波兰语字母的开源多语言字体。",
+		heroTitle: "DOORS Regular",
+		heroCopy: "由 DOORS 中文维基开发，包含 DOORS 自定义字形并采用 SIL OFL 1.1 协议的开源多语言字体。",
 		installFont: "获取字体",
 		featureOneTitle: "多语言覆盖",
 		featureOneCopy: "一款字体支持中文、日文、拉丁字母、波兰语字母、标点与符号。",
@@ -566,6 +566,11 @@ const copy = {
 		featureThreeTitle: "自由使用",
 		featureThreeCopy: "采用 SIL OFL 1.1 协议，可用于视频、模组、维基、设计与商业项目。",
 		previewTitle: "试用字体",
+		languageTitle: "多语言支持",
+		languageChinese: "中文",
+		languageJapanese: "日语",
+		languagePolish: "波兰语",
+		languageLatin: "拉丁字母",
 		previewReset: "重置",
 		symbolsTitle: "内置符号", regularFace: "常规", monoFace: "等宽",
 		charsetTitle: "字符地图",
@@ -616,15 +621,39 @@ const previewSamples = {
 	body: { text: defaultPreviewTexts.body.en, attribution: "— Narrator, The Candy Vault" }
 };
 
-const faces = document.querySelectorAll("[data-face]");
+const faces = document.querySelectorAll("button[data-face]");
 for (const button of faces) {
 	button.addEventListener("click", () => {
 		previewOutput.dataset.family = button.dataset.face;
+		document.querySelector("#languages").dataset.face = button.dataset.face;
 		for (const face of faces) {
-			face.classList.toggle("is-active", face === button);
-			face.setAttribute("aria-pressed", String(face === button));
+			const active = face.dataset.face === button.dataset.face;
+			face.classList.toggle("is-active", active);
+			face.setAttribute("aria-pressed", String(active));
+		}
+		syncLanguageMarqueeDurations();
+	});
+}
+
+const languageTracks = document.querySelectorAll(".language-track");
+const languageMarqueeSpeed = 20;
+let languageMarqueeFrame = 0;
+const syncLanguageMarqueeDurations = () => {
+	cancelAnimationFrame(languageMarqueeFrame);
+	languageMarqueeFrame = requestAnimationFrame(() => {
+		for (const track of languageTracks) {
+			const loopDistance = track.getBoundingClientRect().width / 2;
+			if (loopDistance > 0) {
+				track.style.setProperty("--language-marquee-duration", `${loopDistance / languageMarqueeSpeed}s`);
+			}
 		}
 	});
+};
+syncLanguageMarqueeDurations();
+window.addEventListener("resize", syncLanguageMarqueeDurations);
+if ("ResizeObserver" in window) {
+	const languageMarqueeObserver = new ResizeObserver(syncLanguageMarqueeDurations);
+	for (const track of languageTracks) languageMarqueeObserver.observe(track);
 }
 
 let previewMode = "headline";
