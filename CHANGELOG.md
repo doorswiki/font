@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/doorswiki/font/compare/v1.0.8...v1.1.0) (2026-12-30)
+
+
+### Features
+
+* website changes ([#9](https://github.com/doorswiki/font/issues/9)) ([14caa73](https://github.com/doorswiki/font/commit/14caa739e9df6956d1a28adae8c3389e84b9314d))
+
 ## [1.0.8](https://github.com/doorswiki/font/compare/v1.0.7...v1.0.8) (2026-12-28)
 
 
