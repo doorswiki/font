@@ -175,7 +175,7 @@ button {
 }
 
 .hero {
-	padding: 3rem 0 2.5rem;
+	padding: 6rem 0 14rem;
 	text-align: center;
 
 	.hero-copy {
@@ -250,7 +250,6 @@ h1 {
 
 .section {
 	padding: 6rem 0;
-	border-top: var(--border);
 
 	&.is-deferred {
 		content-visibility: auto;
@@ -338,19 +337,17 @@ h1 {
 .language-label {
 	margin: 0 0 0.45rem;
 	color: var(--tan);
-	font-size: .68rem;
-	font-weight: 500;
-	letter-spacing: .03em;
 }
 
 .language-marquee {
 	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
 
 .language-track {
 	display: flex;
 	width: max-content;
-	animation: language-marquee-scroll 48s linear infinite;
+	animation: language-marquee-scroll var(--language-marquee-duration, 48s) linear infinite;
 	will-change: transform;
 }
 
@@ -559,7 +556,7 @@ h1 {
 
 .symbols {
 	display: grid;
-	grid-template-columns: repeat(10, 1fr);
+	grid-template-columns: repeat(15, 1fr);
 	border-top: var(--border);
 	border-left: var(--border);
 	border-radius: var(--radius);
@@ -570,7 +567,7 @@ h1 {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	grid-column: 4 / 8;
+	grid-column: 6 / 11;
 	grid-row: 3 / 5;
 	border-right: var(--border);
 	border-bottom: var(--border);
@@ -613,7 +610,7 @@ h1 {
 	background: transparent;
 	color: var(--color-base);
 	font-family: var(--zwyf);
-	font-size: clamp(1.8rem, 3.6vw, 3.2rem);
+	font-size: clamp(1rem, 2.5vw, 3rem);
 	line-height: 1;
 	padding: 0;
 	outline: 0;
@@ -1108,6 +1105,11 @@ h1 {
 @media (max-width: 760px) {
 	.container {
 		width: min(100% - 32px, 1400px);
+	}
+
+	.brand-icon {
+		width: 32px;
+		height: 32px;
 	}
 
 	.site-header {

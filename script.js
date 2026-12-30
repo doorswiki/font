@@ -631,7 +631,29 @@ for (const button of faces) {
 			face.classList.toggle("is-active", active);
 			face.setAttribute("aria-pressed", String(active));
 		}
+		syncLanguageMarqueeDurations();
 	});
+}
+
+const languageTracks = document.querySelectorAll(".language-track");
+const languageMarqueeSpeed = 20;
+let languageMarqueeFrame = 0;
+const syncLanguageMarqueeDurations = () => {
+	cancelAnimationFrame(languageMarqueeFrame);
+	languageMarqueeFrame = requestAnimationFrame(() => {
+		for (const track of languageTracks) {
+			const loopDistance = track.getBoundingClientRect().width / 2;
+			if (loopDistance > 0) {
+				track.style.setProperty("--language-marquee-duration", `${loopDistance / languageMarqueeSpeed}s`);
+			}
+		}
+	});
+};
+syncLanguageMarqueeDurations();
+window.addEventListener("resize", syncLanguageMarqueeDurations);
+if ("ResizeObserver" in window) {
+	const languageMarqueeObserver = new ResizeObserver(syncLanguageMarqueeDurations);
+	for (const track of languageTracks) languageMarqueeObserver.observe(track);
 }
 
 let previewMode = "headline";
